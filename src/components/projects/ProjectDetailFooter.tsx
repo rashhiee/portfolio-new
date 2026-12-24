@@ -12,10 +12,10 @@ export function ProjectDetailFooter({
 }: ProjectDetailFooterProps) {
   return (
     <footer className="w-full max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-28 font-sans">
-      <div className="border-t border-black/10 dark:border-white/10 pt-8 mb-14 flex items-center justify-between">
+      <div className="border-t border-black/10 dark:border-white/10 pt-5 mb-10 grid grid-cols-2 items-start gap-3 sm:mb-14 sm:pt-8">
         <Link
-          href="/projects#all-works"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors"
+          href="/projects"
+          className="inline-flex min-h-11 items-center gap-2 break-words text-xs font-mono uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>All Works</span>
@@ -24,10 +24,10 @@ export function ProjectDetailFooter({
         {relatedProjects[0] && (
           <Link
             href={`/projects/${relatedProjects[0].id}`}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors"
+            className="inline-flex min-h-11 items-center justify-end gap-2 break-words text-xs font-mono uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors"
           >
-            <span>Next: {relatedProjects[0].title}</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
+            <span className="min-w-0 text-right">Next: {relatedProjects[0].title}</span>
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
           </Link>
         )}
       </div>

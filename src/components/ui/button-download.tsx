@@ -25,7 +25,7 @@ export default function DownloadButton({
       onClick={onClick}
       aria-disabled={downloadStatus !== "idle"}
       className={cn(
-        "relative w-36 select-none gap-2 overflow-hidden rounded-xl sm:w-40",
+        "relative h-11 w-29 select-none gap-2 overflow-hidden rounded-xl px-2 text-xs sm:w-40 sm:px-4 sm:text-sm",
         isDownloading && "bg-foreground/85 hover:bg-foreground/85",
         className,
       )}

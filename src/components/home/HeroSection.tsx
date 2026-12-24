@@ -98,7 +98,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
   }, [isContactOpen]);
 
   return (
-    <section className="relative w-full h-dvh flex items-center justify-center overflow-hidden">
+    <section className="relative flex min-h-svh w-full items-start overflow-hidden sm:min-h-dvh">
       {/* ── Background Illustration (Pure Images: Light & Dark Mode) ──── */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
         {/* Light Mode Pure Image */}
@@ -124,10 +124,10 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
 
       {/* ── Content Layer (Top-Left Aligned with Generous Margins) ──────── */}
       <div className="relative z-10 w-full h-full pointer-events-none flex flex-col justify-start">
-        <div className="space-y-4 px-6 pt-16 sm:px-12 sm:pt-20 md:px-20 md:pt-24 lg:px-28 lg:pt-28">
+        <div className="space-y-4 px-4 pt-12 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-12 sm:pt-20 md:px-20 md:pt-24 lg:px-28 lg:pt-28">
           {/* Heading + Clean Outlined Badge with Black Text in Light Mode */}
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
+            <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2rem)] sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
               Full Stack Developer
             </h1>
             <span className="col-start-1 row-start-2 justify-self-start font-sans text-xs font-medium border border-black/80 dark:border-neutral-500 rounded-full px-3 py-0.5 text-black dark:text-neutral-200 select-none lg:col-start-2 lg:row-start-1">
@@ -159,27 +159,30 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
                 type="button"
                 onClick={() => setIsContactOpen((prev) => !prev)}
                 aria-expanded={isContactOpen}
+                aria-controls="home-contact-channels"
                 aria-label="Let's Talk - Contact channels"
-                className="px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-full font-mono text-xs sm:text-sm tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                className="min-h-11 px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-full font-mono text-xs sm:text-sm tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all"
               >
                 Let&apos;s Talk
               </button>
 
               {/* Popover (Remains open on click, closes when clicking anywhere else) */}
               <div
-                className={`absolute -top-14 left-1/2 -translate-x-1/2 z-50 transition-all duration-200 ease-out flex flex-col items-center ${
+                id="home-contact-channels"
+                inert={!isContactOpen}
+                className={`absolute -top-17 left-0 z-50 transition-all duration-200 ease-out flex flex-col items-center sm:left-1/2 sm:-translate-x-1/2 ${
                   isContactOpen
                     ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-                    : "opacity-0 translate-y-2 scale-90 pointer-events-none"
+                    : "invisible opacity-0 translate-y-2 scale-90 pointer-events-none"
                 }`}
               >
-                <div className="rounded-full bg-white dark:bg-neutral-900 px-4 py-2 font-semibold tracking-wider text-base shadow-2xl backdrop-blur-md whitespace-nowrap font-mono border border-neutral-200 dark:border-neutral-700">
-                  <div className="flex gap-4 items-center text-xl">
+                <div className="rounded-full bg-white dark:bg-neutral-900 p-1.5 shadow-2xl backdrop-blur-md border border-neutral-200 dark:border-neutral-700">
+                  <div className="flex items-center gap-1">
                     {/* LinkedIn */}
                     <a
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#0A66C2] hover:scale-115 transition-transform duration-200 ease-out flex items-center"
+                      className="flex size-11 items-center justify-center rounded-full text-[#0A66C2] hover:bg-foreground/5"
                       href="https://www.linkedin.com/in/rashidpalathingal/?isSelfProfile=true"
                       aria-label="LinkedIn"
                     >
@@ -190,7 +193,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
                     <a
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#25D366] hover:scale-115 transition-transform duration-200 ease-out flex items-center"
+                      className="flex size-11 items-center justify-center rounded-full text-[#25D366] hover:bg-foreground/5"
                       href="https://wa.me/919048543681"
                       aria-label="WhatsApp (+91 9048543681)"
                     >
@@ -201,7 +204,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
                     <a
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#E4405F] hover:scale-115 transition-transform duration-200 ease-out flex items-center"
+                      className="flex size-11 items-center justify-center rounded-full text-[#E4405F] hover:bg-foreground/5"
                       href="https://instagram.com/mhd.rashiee"
                       aria-label="Instagram (mhd.rashiee)"
                     >
@@ -218,7 +221,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-black dark:text-white hover:opacity-70 active:scale-95 transition-opacity flex items-center justify-center cursor-pointer"
+                className="flex size-11 items-center justify-center text-black dark:text-white hover:opacity-70 active:scale-95 transition-opacity cursor-pointer"
                 href="https://github.com/rashhiee"
                 aria-label="GitHub (rashhiee)"
               >

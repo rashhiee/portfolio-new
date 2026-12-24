@@ -60,7 +60,7 @@ export function BlogArticleFooter({ relatedPosts }: BlogArticleFooterProps) {
                   />
                 </div>
                 <div className="p-4 flex flex-col flex-1">
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-2 font-medium">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-2 font-medium">
                     <span className="uppercase text-rose-600 dark:text-rose-400 tracking-wider">
                       {item.category}
                     </span>

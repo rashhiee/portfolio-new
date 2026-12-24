@@ -176,7 +176,7 @@ export const PhotoGallery = ({
   return (
     <section
       aria-label="Blog Articles Gallery"
-      className="pt-16 sm:pt-24 pb-20 relative w-full overflow-hidden flex flex-col items-center"
+      className="pt-10 sm:pt-16 md:pt-24 pb-10 md:pb-20 relative w-full overflow-hidden flex flex-col items-center"
     >
       {/* Subtle Background Grid Pattern */}
       <div className="absolute inset-0 max-md:hidden top-[160px] -z-10 h-[320px] w-full bg-transparent bg-[linear-gradient(to_right,#57534e_1px,transparent_1px),linear-gradient(to_bottom,#57534e_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-20 [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] dark:bg-[linear-gradient(to_right,#a8a29e_1px,transparent_1px),linear-gradient(to_bottom,#a8a29e_1px,transparent_1px)]" />
@@ -194,7 +194,7 @@ export const PhotoGallery = ({
 
       {/* Overlapping Collage Canvas */}
       <div
-        className="relative my-4 w-full flex items-center justify-center"
+        className="relative my-4 hidden w-full items-center justify-center md:flex [@media(pointer:coarse)]:hidden"
         style={{ height: `${cardHeight + 110}px` }}
       >
         <motion.div
@@ -243,24 +243,25 @@ export const PhotoGallery = ({
         </motion.div>
       </div>
 
-      {/* Accessible Mobile/Screen-Reader Quick List */}
-      <div className="mt-8 px-4 w-full max-w-md mx-auto sm:hidden">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 text-center mb-3">
-          Available Articles
-        </p>
-        <div className="flex flex-col gap-2">
-          {COLLAGE_ITEMS.map((item) => (
+      <ul className="mx-auto mt-6 grid w-full max-w-4xl gap-3 px-4 min-[520px]:grid-cols-2 md:hidden [@media(pointer:coarse)]:grid">
+        {COLLAGE_ITEMS.map((item) => (
+          <li key={item.slug} className="min-w-0">
             <Link
-              key={item.slug}
               href={`/blogs/${item.slug}`}
-              className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-500 transition-colors"
+              className="flex min-h-24 items-stretch overflow-hidden rounded-xl border border-slate-200 bg-white/90 active:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80 dark:active:bg-slate-800"
             >
-              <span className="truncate pr-2">{item.title}</span>
-              <ArrowUpRight className="size-3.5 shrink-0 text-slate-400" />
+              <span className="relative w-20 shrink-0 overflow-hidden bg-slate-200 sm:w-24 dark:bg-slate-800">
+                <Image src={item.src} alt="" fill sizes="(min-width: 640px) 96px, 80px" className="object-cover" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 p-3">
+                <span className="text-sm font-medium leading-snug text-slate-900 dark:text-slate-100">{item.title}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{item.readingTime}</span>
+              </span>
+              <ArrowUpRight aria-hidden="true" className="mr-3 size-4 shrink-0 self-center text-slate-500" />
             </Link>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

@@ -27,20 +27,20 @@ function CodeBlock({
 
   return (
     <div className="my-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-sm font-mono text-xs sm:text-sm">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/70 border-b border-slate-800 text-xs text-slate-400">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-          {filename && <span className="ml-2 text-slate-300 font-sans text-xs">{filename}</span>}
+      <div className="flex items-center justify-between gap-2 px-2 py-1 sm:px-4 bg-slate-950/70 border-b border-slate-800 text-xs text-slate-400">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+          <span className="hidden size-2.5 shrink-0 rounded-full bg-rose-500/80 sm:inline-block" />
+          <span className="hidden size-2.5 shrink-0 rounded-full bg-amber-500/80 sm:inline-block" />
+          <span className="hidden size-2.5 shrink-0 rounded-full bg-emerald-500/80 sm:inline-block" />
+          {filename && <span className="min-w-0 break-all text-slate-300 font-sans text-xs sm:ml-2">{filename}</span>}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <span className="text-[11px] uppercase tracking-wider text-slate-400 font-sans font-medium">
             {language}
           </span>
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer text-xs"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer text-xs"
             aria-label="Copy code to clipboard"
           >
             {copied ? (
@@ -57,7 +57,7 @@ function CodeBlock({
           </button>
         </div>
       </div>
-      <pre className="p-4 overflow-x-auto text-slate-200 leading-relaxed font-mono">
+      <pre tabIndex={0} aria-label={filename ?? `${language} code`} className="p-4 overflow-x-auto text-slate-200 leading-relaxed font-mono">
         <code>{code}</code>
       </pre>
     </div>

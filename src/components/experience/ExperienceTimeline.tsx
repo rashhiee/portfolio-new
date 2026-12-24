@@ -231,9 +231,9 @@ export function ExperienceTimeline() {
     <div className="w-full flex flex-col items-center">
       {/* ── Section Title & Subtitle ────────────────────────────────────────── */}
       <div className="space-y-3 text-center w-fit px-6 sm:px-10 relative pt-8 pb-10">
-        <h2 className="text-2xl sm:text-3xl tracking-tighter font-mono font-semibold tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-3xl tracking-tighter font-mono font-semibold tracking-tight text-foreground">
           The Journey So Far
-        </h2>
+        </h1>
         <p className="font-medium text-sm md:text-base text-foreground/80 leading-relaxed max-w-xl mx-auto">
           Full stack engineering across internships, freelance products, and production systems.
           Building, architecting, and picking up new skills at every stop.
@@ -243,10 +243,10 @@ export function ExperienceTimeline() {
       {/* ── Main Timeline Grid ──────────────────────────────────────────────── */}
       <div
         ref={containerRef}
-        className="relative grid grid-cols-[auto_1fr] w-full max-w-3xl px-4 sm:px-6 gap-6 sm:gap-10 pt-8 pb-24"
+        className="relative grid grid-cols-[auto_minmax(0,1fr)] w-full max-w-3xl px-4 sm:px-6 gap-3 sm:gap-10 pt-8 pb-24"
       >
         {/* Left Column: Interactive Railway Track */}
-        <div className="relative pointer-events-none w-5 sm:w-6 flex justify-center">
+        <div className="relative pointer-events-none w-4 sm:w-6 flex justify-center">
           {/* Dashed vertical railroad track line */}
           <div className="absolute inset-x-0 top-0 bottom-0 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-foreground/20" />
 
@@ -278,7 +278,7 @@ export function ExperienceTimeline() {
             <div key={idx} className="space-y-3.5">
               {/* Header: Title and Timeline Date */}
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="font-mono text-lg font-semibold tracking-wider text-foreground">
+                <p className="font-mono text-base font-semibold tracking-wide text-foreground sm:text-lg">
                   {item.title}
                 </p>
                 <p className="text-xs font-mono text-muted-foreground">
@@ -322,7 +322,7 @@ export function ExperienceTimeline() {
                     href={item.project.link}
                     className="relative space-y-1 w-fit text-sm font-medium group text-foreground"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-h-11 items-center gap-2">
                       <BsFolder className="size-4" />
                       <span>View projects</span>
                     </div>

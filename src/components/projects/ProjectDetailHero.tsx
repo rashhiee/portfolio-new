@@ -112,18 +112,18 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
-  const renderMedia = (showControls: boolean) => {
+  const renderMedia = (showControls: boolean, autoplay = true) => {
     if (project.video && showControls) {
       return (
         <video
           src={project.video}
           poster={project.image || undefined}
-          autoPlay={!shouldReduceMotion}
+          autoPlay={autoplay}
           loop
           muted
           playsInline
           controls
-          preload={shouldReduceMotion ? "none" : "metadata"}
+          preload={autoplay ? "metadata" : "none"}
           className="w-full h-full object-cover"
         />
       );
@@ -151,118 +151,107 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
     );
   };
 
-  if (shouldReduceMotion) {
-    return (
-      <header className="w-full max-w-5xl mx-auto px-4 sm:px-8 pt-20 pb-12 font-sans">
-        <div className="flex items-center justify-center gap-4 sm:gap-7 mb-10">
-          <span className="text-[clamp(1.35rem,5.4vw,4.75rem)] font-bold tracking-[-0.03em] leading-none text-neutral-950 dark:text-neutral-50 select-none">
-            {leftTitle}
-          </span>
-          <div
-            className="relative overflow-hidden bg-neutral-950 border border-black/10 dark:border-white/15 shrink-0"
-            style={{
-              width: capsuleW,
-              height: capsuleH,
-              borderRadius: capsuleW / 2,
-            }}
-          >
-            {renderMedia(false)}
-          </div>
-          <span className="text-[clamp(1.35rem,5.4vw,4.75rem)] font-bold tracking-[-0.03em] leading-none text-neutral-950 dark:text-neutral-50 select-none">
-            {rightTitle}
-          </span>
+  const compactHeader = (
+    <header className={`mx-auto w-full max-w-4xl px-4 pt-9 pb-5 font-sans sm:px-8 sm:pt-14 ${shouldReduceMotion ? "" : "md:hidden [@media(pointer:coarse)]:block"}`}>
+      <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight text-neutral-950 sm:text-5xl dark:text-neutral-50">
+        {project.title}
+      </h1>
+      <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
+        {project.tagline}
+      </p>
+      {(project.image || project.video) && (
+        <div className="relative mt-6 aspect-video overflow-hidden rounded-xl border border-black/10 bg-neutral-950 dark:border-white/15">
+          {renderMedia(true, false)}
         </div>
+      )}
+    </header>
+  );
 
-        <p className="text-center font-mono text-xs sm:text-sm tracking-wide text-neutral-600 dark:text-neutral-400 mb-10">
-          {project.tagline}
-        </p>
-
-        <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-black/10 dark:border-white/15 bg-neutral-950">
-          {renderMedia(true)}
-        </div>
-      </header>
-    );
-  }
+  if (shouldReduceMotion) return compactHeader;
 
   return (
-    <header ref={heroRunwayRef} className="relative w-full h-[185vh] font-sans">
-      <div className="sticky top-0 h-dvh w-full flex flex-col items-center justify-center overflow-hidden px-4 sm:px-8">
-        {/* Split Title + Center Capsule Portal */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex items-center justify-center w-full"
-        >
-          {/* Left Word Half (flex-1 min-w-0 keeps center capsule locked to viewport center) */}
+    <>
+      {compactHeader}
+      <header ref={heroRunwayRef} className="relative hidden h-[185vh] w-full font-sans md:block [@media(pointer:coarse)]:hidden">
+        <h1 className="sr-only">{project.title}</h1>
+        <div className="sticky top-0 h-dvh w-full flex flex-col items-center justify-center overflow-hidden px-4 sm:px-8">
+          {/* Split Title + Center Capsule Portal */}
           <motion.div
-            style={{ x: leftWordX, opacity: wordsOpacity }}
-            className="pointer-events-none select-none flex-1 min-w-0 flex justify-end pr-3 sm:pr-6 md:pr-8"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex items-center justify-center w-full"
           >
-            <span className="block text-[clamp(1.35rem,5.4vw,5.1rem)] font-bold tracking-[-0.035em] leading-none text-neutral-950 dark:text-neutral-50 whitespace-nowrap">
-              {leftTitle}
+            {/* Left Word Half (flex-1 min-w-0 keeps center capsule locked to viewport center) */}
+            <motion.div
+              style={{ x: leftWordX, opacity: wordsOpacity }}
+              className="pointer-events-none select-none flex-1 min-w-0 flex justify-end pr-3 sm:pr-6 md:pr-8"
+            >
+              <span className="block text-[clamp(1.35rem,5.4vw,5.1rem)] font-bold tracking-[-0.035em] leading-none text-neutral-950 dark:text-neutral-50 whitespace-nowrap">
+                {leftTitle}
+              </span>
+            </motion.div>
+
+            {/* Center Capsule Portal -> Expands smoothly into Widescreen Media */}
+            <motion.div
+              onClick={handleCapsuleClick}
+              role={isExpanded ? undefined : "button"}
+              tabIndex={isExpanded ? undefined : 0}
+              aria-label={isExpanded ? undefined : `Expand ${project.title} preview`}
+              onKeyDown={(e) => {
+                if (!isExpanded && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  handleCapsuleClick();
+                }
+              }}
+              style={{
+                width: portalWidth,
+                height: portalHeight,
+                borderRadius: portalRadius,
+              }}
+              className={`relative shrink-0 overflow-hidden bg-neutral-950 border border-black/10 dark:border-white/15 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.45)] dark:shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)] ${
+                isExpanded ? "" : "cursor-pointer"
+              }`}
+            >
+              {renderMedia(isExpanded)}
+            </motion.div>
+
+            {/* Right Word Half */}
+            <motion.div
+              style={{ x: rightWordX, opacity: wordsOpacity }}
+              className="pointer-events-none select-none flex-1 min-w-0 flex justify-start pl-3 sm:pl-6 md:pl-8"
+            >
+              <span className="block text-[clamp(1.35rem,5.4vw,5.1rem)] font-bold tracking-[-0.035em] leading-none text-neutral-950 dark:text-neutral-50 whitespace-nowrap">
+                {rightTitle}
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* Minimal Tagline + Scroll Indicator (fades cleanly as portal expands) */}
+          <motion.div
+            style={{ opacity: captionOpacity }}
+            className="pointer-events-none absolute bottom-20 sm:bottom-24 inset-x-0 flex flex-col items-center gap-2 px-4 text-center"
+          >
+            <p className="font-mono text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+              {project.tagline}
+            </p>
+            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-neutral-400 dark:text-neutral-500">
+              Scroll
             </span>
           </motion.div>
 
-          {/* Center Capsule Portal -> Expands smoothly into Widescreen Media */}
+          {/* Subtle Title Caption once expanded */}
           <motion.div
-            onClick={handleCapsuleClick}
-            role={isExpanded ? undefined : "button"}
-            tabIndex={isExpanded ? undefined : 0}
-            aria-label={isExpanded ? undefined : `Expand ${project.title} preview`}
-            onKeyDown={(e) => {
-              if (!isExpanded && (e.key === "Enter" || e.key === " ")) {
-                e.preventDefault();
-                handleCapsuleClick();
-              }
-            }}
-            style={{
-              width: portalWidth,
-              height: portalHeight,
-              borderRadius: portalRadius,
-            }}
-            className={`relative shrink-0 overflow-hidden bg-neutral-950 border border-black/10 dark:border-white/15 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.45)] dark:shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)] ${
-              isExpanded ? "" : "cursor-pointer"
-            }`}
+            style={{ opacity: expandedMetaOpacity }}
+            className="pointer-events-none mt-4 flex items-center justify-between w-full max-w-[1024px] px-1 text-xs font-mono text-neutral-500 dark:text-neutral-400"
           >
-            {renderMedia(isExpanded)}
-          </motion.div>
-
-          {/* Right Word Half */}
-          <motion.div
-            style={{ x: rightWordX, opacity: wordsOpacity }}
-            className="pointer-events-none select-none flex-1 min-w-0 flex justify-start pl-3 sm:pl-6 md:pl-8"
-          >
-            <span className="block text-[clamp(1.35rem,5.4vw,5.1rem)] font-bold tracking-[-0.035em] leading-none text-neutral-950 dark:text-neutral-50 whitespace-nowrap">
-              {rightTitle}
+            <span className="uppercase tracking-[0.18em] text-neutral-900 dark:text-neutral-100 font-medium">
+              {project.title}
             </span>
+            <span>{project.tag}</span>
           </motion.div>
-        </motion.div>
-
-        {/* Minimal Tagline + Scroll Indicator (fades cleanly as portal expands) */}
-        <motion.div
-          style={{ opacity: captionOpacity }}
-          className="pointer-events-none absolute bottom-20 sm:bottom-24 inset-x-0 flex flex-col items-center gap-2 px-4 text-center"
-        >
-          <p className="font-mono text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-            {project.tagline}
-          </p>
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-neutral-400 dark:text-neutral-500">
-            Scroll
-          </span>
-        </motion.div>
-
-        {/* Subtle Title Caption once expanded */}
-        <motion.div
-          style={{ opacity: expandedMetaOpacity }}
-          className="pointer-events-none mt-4 flex items-center justify-between w-full max-w-[1024px] px-1 text-xs font-mono text-neutral-500 dark:text-neutral-400"
-        >
-          <span className="uppercase tracking-[0.18em] text-neutral-900 dark:text-neutral-100 font-medium">
-            {project.title}
-          </span>
-          <span>{project.tag}</span>
-        </motion.div>
-      </div>
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

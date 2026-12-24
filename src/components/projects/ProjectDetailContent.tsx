@@ -11,7 +11,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
   const hasGithubUrl = Boolean(project.githubUrl && project.githubUrl !== "[ADD LINK]");
 
   return (
-    <article className="w-full max-w-4xl mx-auto px-4 sm:px-8 pt-6 pb-8 font-sans text-neutral-900 dark:text-neutral-100 space-y-16">
+    <article className="w-full max-w-4xl mx-auto px-4 sm:px-8 pt-6 pb-8 font-sans text-neutral-900 dark:text-neutral-100 space-y-10 [overflow-wrap:anywhere] sm:space-y-16">
       {/* Overview + Actions */}
       <section className="space-y-8">
         <p className="text-lg sm:text-2xl leading-[1.55] font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
@@ -25,7 +25,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 px-5 py-2.5 text-xs font-mono font-medium tracking-wide hover:opacity-85 transition-opacity"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 px-5 py-2.5 text-xs font-mono font-medium tracking-wide hover:opacity-85 transition-opacity"
               >
                 <span>Visit Live</span>
                 <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -36,7 +36,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/15 dark:border-white/20 px-5 py-2.5 text-xs font-mono font-medium tracking-wide text-neutral-900 dark:text-neutral-100 hover:border-black/40 dark:hover:border-white/50 transition-colors"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 dark:border-white/20 px-5 py-2.5 text-xs font-mono font-medium tracking-wide text-neutral-900 dark:text-neutral-100 hover:border-black/40 dark:hover:border-white/50 transition-colors"
               >
                 <GithubIcon className="size-3.5" />
                 <span>Source Code</span>
@@ -48,7 +48,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
 
       {/* Specs Strip */}
       {project.systemMetrics && project.systemMetrics.length > 0 && (
-        <section className="border-y border-black/10 dark:border-white/10 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <section className="border-y border-black/10 dark:border-white/10 py-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {project.systemMetrics.map((metric, idx) => (
             <div key={idx} className="space-y-1.5">
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">

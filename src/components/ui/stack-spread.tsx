@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
   motion,
   useScroll,
@@ -463,17 +464,53 @@ export default function StackSpread({
   });
 
   return (
-    <StackSpreadStage
-      cards={cards}
-      title={title}
-      subtitle={subtitle}
-      scrollLength={scrollLength}
-      bgColor={bgColor}
-      stackScale={stackScale}
-      cardRadius={cardRadius}
-      textColor={textColor}
-      textFadeStart={textFadeStart}
-      showScrollHint={showScrollHint}
-    />
+    <>
+      <div className="hidden md:block [@media(pointer:coarse)]:hidden">
+        <StackSpreadStage
+          cards={cards}
+          title={title}
+          subtitle={subtitle}
+          scrollLength={scrollLength}
+          bgColor={bgColor}
+          stackScale={stackScale}
+          cardRadius={cardRadius}
+          textColor={textColor}
+          textFadeStart={textFadeStart}
+          showScrollHint={showScrollHint}
+        />
+      </div>
+
+      <section
+        aria-labelledby="mobile-works-heading"
+        className="min-h-dvh bg-neutral-100 px-4 pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] text-neutral-900 md:hidden [@media(pointer:coarse)]:block dark:bg-neutral-950 dark:text-neutral-50"
+      >
+        <div className="mx-auto max-w-5xl">
+          <h1 id="mobile-works-heading" className="text-balance text-4xl font-light tracking-tight sm:text-5xl">
+            {title}
+          </h1>
+          {subtitle && <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>}
+          <ul className="mt-7 grid gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3">
+            {[...items].reverse().map((item) => (
+              <li key={item.href} className="min-w-0">
+                <Link
+                  href={item.href}
+                  className="flex min-h-24 items-stretch overflow-hidden rounded-xl border border-black/10 bg-white/80 active:bg-neutral-200 dark:border-white/15 dark:bg-neutral-900 dark:active:bg-neutral-800"
+                >
+                  {item.src && (
+                    <div className="relative w-24 shrink-0 bg-neutral-900">
+                      <Image src={item.src} alt="" fill sizes="96px" className="object-cover" />
+                    </div>
+                  )}
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-2 p-3">
+                    <span className="text-sm font-medium [overflow-wrap:anywhere]">{item.title}</span>
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }
