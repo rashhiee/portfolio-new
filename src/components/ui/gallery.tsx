@@ -6,9 +6,7 @@ import Link from "next/link";
 import { motion, useMotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BLOG_POSTS } from "@/data/blogs";
-
-type Direction = "left" | "right";
+import { BLOG_POSTS, FREELANCE_GUIDE } from "@/data/blogs";
 
 interface CollageCardItem {
   id: number;
@@ -18,85 +16,35 @@ interface CollageCardItem {
   category: string;
   readingTime: string;
   zIndex: number;
-  direction: Direction;
   src: string;
   alt: string;
   baseX: number;
   yOffset: number;
 }
 
-const COLLAGE_ITEMS: CollageCardItem[] = [
-  {
-    id: 1,
-    order: 0,
-    slug: "building-autospace",
-    title: BLOG_POSTS[0]?.title ?? "Building AutoSpace: Smart Parking Platform",
-    category: BLOG_POSTS[0]?.category ?? "PROJECT DEEP DIVE",
-    readingTime: BLOG_POSTS[0]?.readingTime ?? "6 min read",
-    zIndex: 50,
-    direction: "left",
-    src: "https://cdn.21st.dev/assets/mirror/57/57332c2066d3283d7c8b8fb7d1f2b4fb6fe692e6d770884ca969cf986ecb420c.jpg",
-    alt: "AutoSpace smart parking microservices architecture",
-    baseX: -320,
-    yOffset: 15,
-  },
-  {
-    id: 2,
-    order: 1,
-    slug: "designing-souqrima",
-    title: BLOG_POSTS[1]?.title ?? "From Figma to Code: Building an E-commerce Platform",
-    category: BLOG_POSTS[1]?.category ?? "ENGINEERING",
-    readingTime: BLOG_POSTS[1]?.readingTime ?? "5 min read",
-    zIndex: 40,
-    direction: "left",
-    src: "https://cdn.21st.dev/assets/mirror/2a/2ab6ce934d6bf8516dda60e58fad804ac2197ee86111687dae55c72b0040d161.jpg",
-    alt: "Souqrima e-commerce platform Figma design to code",
-    baseX: -160,
-    yOffset: 32,
-  },
-  {
-    id: 3,
-    order: 2,
-    slug: "building-palazhi",
-    title: BLOG_POSTS[2]?.title ?? "Building a Restaurant Operating System from the Ground Up",
-    category: BLOG_POSTS[2]?.category ?? "CLIENT ARCHITECTURE",
-    readingTime: BLOG_POSTS[2]?.readingTime ?? "5 min read",
-    zIndex: 30,
-    direction: "right",
-    src: "https://cdn.21st.dev/assets/mirror/05/05e8cb2f9105f8b6b5a600e3bf99a9a3f354d4a427f2fa533526cea2cb00e00c.jpg",
-    alt: "Paalazhi restaurant operating system workflow",
-    baseX: 0,
-    yOffset: 8,
-  },
-  {
-    id: 4,
-    order: 3,
-    slug: "microservices-and-performance",
-    title: BLOG_POSTS[3]?.title ?? "Practical Lessons from Microservices, RabbitMQ and Redis",
-    category: BLOG_POSTS[3]?.category ?? "SYSTEM DESIGN",
-    readingTime: BLOG_POSTS[3]?.readingTime ?? "7 min read",
-    zIndex: 20,
-    direction: "right",
-    src: "https://cdn.21st.dev/assets/mirror/44/44bcf2a8cafad29f508d198ab98cae0f6cf50acbc1326a36bf864f2e86f6a89e.jpg",
-    alt: "Microservices performance, RabbitMQ and Redis caching",
-    baseX: 160,
-    yOffset: 22,
-  },
-  {
-    id: 5,
-    order: 4,
-    slug: "full-stack-development-journey",
-    title: BLOG_POSTS[4]?.title ?? "From Frontend Interfaces to Production-Ready Applications",
-    category: BLOG_POSTS[4]?.category ?? "CAREER REFLECTIONS",
-    readingTime: BLOG_POSTS[4]?.readingTime ?? "6 min read",
-    zIndex: 10,
-    direction: "left",
-    src: "https://cdn.21st.dev/assets/mirror/8d/8d0a29816b1faeb5946abe01b3bfbf0637c4ef2aa2595d9896a738a4db137ebf.jpg",
-    alt: "Full-stack development engineering journey",
-    baseX: 320,
-    yOffset: 44,
-  },
+const COLLAGE_POSITIONS = [
+  { baseX: -320, yOffset: 15 },
+  { baseX: -160, yOffset: 32 },
+  { baseX: 0, yOffset: 8 },
+  { baseX: 160, yOffset: 22 },
+  { baseX: 320, yOffset: 44 },
 ];
+
+const COLLAGE_ITEMS: CollageCardItem[] = BLOG_POSTS
+  .filter((post) => post.slug !== FREELANCE_GUIDE.slug)
+  .slice(0, COLLAGE_POSITIONS.length)
+  .map((post, index) => ({
+    ...COLLAGE_POSITIONS[index],
+    id: index + 1,
+    order: index,
+    slug: post.slug,
+    title: post.title,
+    category: post.category,
+    readingTime: post.readingTime,
+    zIndex: (COLLAGE_POSITIONS.length - index) * 10,
+    src: post.coverImage,
+    alt: post.altText,
+  }));
 
 export const PhotoGallery = ({
   animationDelay = 0.3,
@@ -191,6 +139,36 @@ export const PhotoGallery = ({
         Welcome to My <br />
         <span className="text-rose-500 inline-block mt-1">Blogs</span>
       </h1>
+
+      <article className="mx-auto mt-7 w-full max-w-4xl px-4 sm:px-6">
+        <Link
+          href={`/blogs/${FREELANCE_GUIDE.slug}`}
+          className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm transition-colors hover:border-rose-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-56">
+            <Image
+              src={FREELANCE_GUIDE.coverImage}
+              alt=""
+              fill
+              sizes="(min-width: 896px) 424px, (min-width: 640px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-3 p-4 sm:p-6">
+            <span className="text-xs font-semibold tracking-wide text-rose-700 dark:text-rose-300">
+              Freelance guide · {FREELANCE_GUIDE.readingTime}
+            </span>
+            <h2 className="text-balance text-2xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
+              {FREELANCE_GUIDE.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{FREELANCE_GUIDE.subtitle}</p>
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium group-hover:underline">
+              Read the guide
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </span>
+          </div>
+        </Link>
+      </article>
 
       {/* Overlapping Collage Canvas */}
       <div

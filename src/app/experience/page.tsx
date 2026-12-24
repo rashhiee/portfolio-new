@@ -4,9 +4,10 @@ import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { ParallaxPageBackground } from "@/components/ui/ParallaxPageBackground";
 
 export const metadata: Metadata = {
-  title: "Experience | The Journey So Far",
+  title: "Software Development Experience | Muhammed Rashid P",
   description:
     "Explore my experience, professional journey, technical skills, and the projects I've worked on using modern web technologies.",
+  alternates: { canonical: "/experience" },
 };
 
 export default function ExperiencePage() {

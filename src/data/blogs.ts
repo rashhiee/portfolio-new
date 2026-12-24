@@ -2,6 +2,7 @@ export interface BlogSection {
   heading: string;
   body: string;
   bullets?: string[];
+  links?: { label: string; href: string }[];
   codeBlock?: {
     language: string;
     filename?: string;
@@ -15,7 +16,7 @@ export interface BlogPost {
   title: string;
   subtitle: string;
   excerpt: string;
-  category: "PROJECT DEEP DIVE" | "ENGINEERING" | "CLIENT ARCHITECTURE" | "SYSTEM DESIGN" | "CAREER REFLECTIONS";
+  category: "FREELANCE GUIDE" | "PROJECT DEEP DIVE" | "ENGINEERING" | "CLIENT ARCHITECTURE" | "SYSTEM DESIGN" | "CAREER REFLECTIONS";
   readingTime: string;
   readTime: string;
   publishedAt?: string;
@@ -31,441 +32,321 @@ export interface BlogPost {
   };
 }
 
+const freelanceGuideSlug = "freelance-web-app-developer-malappuram";
+const freelanceGuideCover = "/images/blogs/freelance-developer-malappuram.webp";
+
+export const FREELANCE_GUIDE: BlogPost = {
+  slug: freelanceGuideSlug,
+  id: freelanceGuideSlug,
+  title: "How to Hire a Freelance Web & App Developer in Malappuram",
+  subtitle: "A practical guide for Kerala businesses planning a new website, online store, booking system, or custom app.",
+  excerpt: "Hiring a freelance web or app developer in Malappuram? Muhammed Rashid P explains what to build, how to scope it, and what to check before launch.",
+  category: "FREELANCE GUIDE",
+  readingTime: "5 min read",
+  readTime: "5 min read",
+  date: "24 Dec 2026",
+  publishedAt: "2026-12-24",
+  coverImage: freelanceGuideCover,
+  image: freelanceGuideCover,
+  altText: "A laptop displaying an online store and a phone showing a booking interface, with green Kerala hills in the background",
+  tags: ["Freelance web development", "App development", "Malappuram", "E-commerce"],
+  content: {
+    overview:
+      "If you’re hiring a freelance web developer in Malappuram, start with one task your customers struggle to complete. A travel business might want enquiries with dates and group size. A shop might need a catalogue customers can browse from WhatsApp. A restaurant might need its staff to see orders in one place. I’m Muhammed Rashid P, a freelance web and app developer serving Malappuram and the wider Kerala area. Here’s how I’d turn those problems into a project you can scope and evaluate.",
+    sections: [
+      {
+        heading: "Choose the smallest product that can do the job",
+        body:
+          "A business website can explain your services, answer common questions, and give visitors one clear way to enquire. For a shop that takes prepaid orders, an e-commerce storefront makes sense once someone can manage stock, delivery, and returns. When customers or staff need to sign in, manage bookings, or track orders, a custom web app can keep that workflow in one place. Consider a native mobile app when features such as dependable offline operation or deeper device integration are central to the experience. Ask your developer to explain which requirements justify the extra work of an app-store release.",
+        bullets: [
+          "Service business or clinic: clear information, opening hours, directions, and a mobile-friendly enquiry or booking flow.",
+          "Retailer: a searchable catalogue, accurate product information, and a checkout your team can maintain.",
+          "Restaurant or growing team: a web app that puts orders, tables, or staff permissions in one place.",
+        ],
+      },
+      {
+        heading: "Ask for work that resembles your project",
+        body:
+          "When comparing developers, ask what they personally built, who uses it, and what happens when something goes wrong. For Paalazhi OS, I built a restaurant workflow covering tables, orders, and receipts. On Souqrima, I worked across the e-commerce design and its implementation. DefensePly shows a different kind of work, where the main job was turning a brand kit into a clear product website. Review examples like these on your own phone and try a task that matters to your business.",
+        links: [
+          { label: "Paalazhi restaurant operating system", href: "/projects/paalazhi" },
+          { label: "Souqrima e-commerce platform", href: "/projects/souqrima" },
+          { label: "DefensePly product website", href: "/projects/defenseply" },
+        ],
+      },
+      {
+        heading: "Write a brief that makes quotes comparable",
+        body:
+          "Send the same short brief to each freelancer. Describe your customers, the action you want them to take, and the features your team must have on launch day. Include the pages, products, or languages you need, plus the tools you already use for payments, enquiries, or stock. A useful quote separates the initial build from recurring costs such as hosting, platform subscriptions, and maintenance. Ask who will provide the copy, how revision rounds work, and who will own the domain, hosting, and source code after handover.",
+      },
+      {
+        heading: "Build local search and mobile usability into the launch",
+        body:
+          "Give each important service a clear page title and explain what you do, who you serve, and how to reach you. If your customers use Malayalam and English, decide which pages need both languages before writing the content. On a phone, test the enquiry or checkout flow on mobile data as well as Wi-Fi. Check that the pages you want indexed have crawlable links, appear in the sitemap, and can be inspected in Google Search Console after launch. These checks make it easier for people and search engines to find the right page.",
+      },
+      {
+        heading: "Start with the first release",
+        body:
+          "If you’d like to discuss a website or app, send me what your business does, the main task visitors should complete, and any deadline. A link to your current site or a screenshot of the workflow you use today helps me suggest what to build first and what to schedule for later.",
+        links: [{ label: "Discuss your project with Muhammed Rashid P", href: "/?contact=open" }],
+      },
+    ],
+    takeaways: [
+      "Choose a website, storefront, or app based on the task your customers or team need to complete.",
+      "Compare similar work and ask for a scope that separates launch deliverables from running costs.",
+      "Before launch, test the main workflow on a phone and confirm who owns the domain, hosting, and code.",
+    ],
+  },
+};
+
 export const BLOG_POSTS: BlogPost[] = [
+  FREELANCE_GUIDE,
   {
     slug: "building-autospace",
     id: "building-autospace",
-    title: "Building AutoSpace: A Smart Parking Management Platform",
-    subtitle: "Architecting a decoupled microservices platform handling 1,000+ daily requests, geospatial search, and real-time valet logistics.",
-    excerpt: "How we architected a decoupled microservices platform handling 1,000+ daily requests across 4 services, geospatial proximity search, and real-time valet logistics.",
+    title: "AutoSpace: How a Parking Search Becomes a Reservation",
+    subtitle: "A look at location search, booking conflicts, payments, and valet coordination in a smart parking platform.",
+    excerpt: "Follow an AutoSpace reservation from a MapLibre search to a PostgreSQL booking, Stripe checkout, and RabbitMQ follow-up tasks.",
     category: "PROJECT DEEP DIVE",
-    readingTime: "6 min read",
-    readTime: "6 min read",
+    readingTime: "4 min read",
+    readTime: "4 min read",
     date: "2026",
     publishedAt: "2026",
-    coverImage: "https://cdn.21st.dev/assets/mirror/57/57332c2066d3283d7c8b8fb7d1f2b4fb6fe692e6d770884ca969cf986ecb420c.jpg",
-    image: "https://cdn.21st.dev/assets/mirror/57/57332c2066d3283d7c8b8fb7d1f2b4fb6fe692e6d770884ca969cf986ecb420c.jpg",
-    altText: "AutoSpace smart parking microservices architecture and geospatial interface",
-    tags: ["Microservices", "Next.js", "PostgreSQL", "RabbitMQ", "Redis", "AWS EC2", "Stripe"],
+    coverImage: "/images/blogs/autospace-parking.webp",
+    image: "/images/blogs/autospace-parking.webp",
+    altText: "A covered parking facility with marked bays and a phone showing nearby locations on a map",
+    tags: ["Parking reservations", "MapLibre GL", "PostgreSQL", "RabbitMQ", "Redis", "Stripe"],
     content: {
       overview:
-        "Urban parking systems often suffer from fragmented facility management, zero live visibility into vacant stalls, and chaotic manual coordination between parking operators and valet staff. AutoSpace was designed to solve this by engineering a unified, high-availability platform powered by decoupled microservices, sub-millisecond slot queries, and automated booking lifecycles.",
+        "Two drivers see the same parking bay on the map and tap reserve within seconds of each other. Both search results can be accurate when they load, but only one driver can leave checkout with that bay. That distinction shaped AutoSpace. The platform combines nearby parking discovery with reservations, Stripe checkout, and valet coordination, with each part allowed to change at a different speed.",
       sections: [
         {
-          heading: "The Problem Space & Platform Goals",
+          heading: "Find a space before asking for a commitment",
           body:
-            "Drivers circling congested urban corridors waste fuel and create street-level bottlenecks when parking availability cannot be queried in advance. On the facility side, lot owners lack automated tools to track occupancy, process credit card settlements, or manage on-duty valet attendants. The architectural objective was clear: build a resilient platform that provides drivers with instant geospatial slot reservations while offering facility administrators real-time operational control.",
+            "The MapLibre GL interface shows drivers nearby facilities and lets them compare options before opening a reservation. GeoJSON queries support that location-based search. Search can use cached data to stay responsive, as long as its results are treated as a snapshot. The booking operation has to confirm availability again when the driver proceeds, because another driver may have acted on the same information.",
+        },
+        {
+          heading: "Put booking decisions behind one owner",
+          body:
+            "AutoSpace splits the backend into an API gateway and three services for authentication, resources, and bookings. The Resource Service owns facility information. The Booking Service owns reservation decisions and the payment handoff. PostgreSQL and TypeORM provide the persistent booking record, with Redis used for caching and short-lived coordination. The same boundary helps with valet assignments, where a person’s availability can change between lookup and confirmation.",
           bullets: [
-            "Eliminate parking search latency via real-time radius-based slot discovery.",
-            "Enforce strict concurrency control to prevent double-booking identical parking slots.",
-            "Provide role-based operational visibility across facility managers, owners, and valet attendants.",
-            "Guarantee 99.9% uptime and low-latency API response times under high-concurrency peak traffic.",
+            "When two requests ask for the same bay and time window, test which reservation is accepted and what the losing driver sees.",
+            "Decide what happens to a held space when a customer abandons payment or a confirmation arrives late.",
+            "Show the driver whether a booking is pending, confirmed, or released using the server’s current state.",
           ],
         },
         {
-          heading: "Decoupled Service Topology: 4 Independent Microservices",
+          heading: "Keep follow-up work out of the driver’s checkout",
           body:
-            "Rather than coupling authentication, facility catalogues, and payments into a monolithic codebase, AutoSpace is partitioned into four decoupled services coordinated through a centralized API Gateway:",
-          bullets: [
-            "Centralized API Gateway: Serves as the single client entry point. Enforces centralized request routing, SSL termination, rate limiting, and JWT authentication checks before proxying requests downstream.",
-            "Auth Service: Manages credential hashing, user profiles, session issuance, refresh-token rotation, and granular Role-Based Access Control (RBAC).",
-            "Resource Service: Handles parking lot registry, spatial coordinates, slot dimensions, pricing rules, and valet availability rosters.",
-            "Booking Service: Orchestrates reservation state machines, slot locks, Stripe payment processing, and booking cancellations.",
+            "RabbitMQ lets downstream consumers handle booking-related events separately from the checkout request. A confirmation message can take longer than the driver should have to wait, and a worker can receive the same event more than once. Keep the reservation result durable, and have follow-up handlers recognize events they have already processed. Those two choices make it easier to retry a failed task without creating a second booking or sending two confirmations.",
+          links: [
+            { label: "View the AutoSpace architecture and project", href: "/projects/autospace" },
+            { label: "Read the guide to queues, queries, and caching", href: "/blogs/microservices-and-performance" },
           ],
-        },
-        {
-          heading: "Centralized API Gateway & JWT Refresh-Token Lifecycle",
-          body:
-            "Security across distributed microservices requires strict token verification without creating database bottlenecks on every request. AutoSpace utilizes short-lived JWT access tokens paired with long-lived refresh tokens stored exclusively in secure, httpOnly, SameSite=Strict cookies to protect against cross-site scripting (XSS) and token theft.",
-          codeBlock: {
-            language: "typescript",
-            filename: "gateway-auth-verification.ts",
-            code: `// API Gateway JWT Verification & Header Propagation
-export async function authenticateGatewayRequest(req: NextRequest) {
-  const token = req.cookies.get("accessToken")?.value;
-  if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET!) as UserTokenPayload;
-    const requestHeaders = new Headers(req.headers);
-    requestHeaders.set("x-user-id", payload.userId);
-    requestHeaders.set("x-user-role", payload.role);
-
-    return NextResponse.next({ request: { headers: requestHeaders } });
-  } catch (err) {
-    return NextResponse.json({ error: "Token expired or invalid" }, { status: 403 });
-  }
-}`,
-          },
-        },
-        {
-          heading: "Geospatial Search & Proximity Queries",
-          body:
-            "To connect drivers with nearby parking lots, the Resource Service leverages PostgreSQL geometry types combined with distance calculation using the Haversine formula. Drivers specify their destination or broadcast their current coordinates, and the service executes spatial queries filtering parking facilities within a 20km radius.",
-          bullets: [
-            "Integrated with Google Maps API for interactive map rendering, turn-by-turn navigation, and marker clustering.",
-            "Spatial indexing in PostgreSQL allows distance calculation without exhaustive full-table scans.",
-            "Radius queries return facility occupancy rates, hourly pricing, and available valet services in real time.",
-          ],
-        },
-        {
-          heading: "Real-Time Valet Availability & State Management",
-          body:
-            "Valet staff coordination was modeled after on-demand delivery driver dispatch architectures. Each attendant operates with a distinct status state machine (Available, Busy, Off-Duty). When a customer books a premium valet slot, the booking service automatically checks the availability pool, locks an on-duty valet, and transitions their state to Busy until vehicle return.",
-        },
-        {
-          heading: "Asynchronous Event Processing with RabbitMQ",
-          body:
-            "Booking creation must never be blocked by secondary side-effects such as sending confirmation emails or generating downloadable PDF invoices. AutoSpace utilizes RabbitMQ as an AMQP message broker to handle asynchronous workloads reliably.",
-          bullets: [
-            "The Booking Service publishes a 'booking.created' event to the RabbitMQ exchange immediately upon payment confirmation.",
-            "Worker consumers pick up messages to generate branded PDF invoices, compile parking access QR codes, and trigger email delivery.",
-            "If a downstream mail provider encounters network failures, RabbitMQ dead-letter exchanges retry delivery without interrupting the driver checkout flow.",
-          ],
-        },
-        {
-          heading: "Multi-Database Strategy & Production Deployment",
-          body:
-            "A dual-database pattern was selected to match differing persistence requirements: PostgreSQL guarantees ACID transactional integrity for reservations and financial ledgers, while MongoDB stores unstructured facility catalogues and sensor status telemetry. Redis operates as a distributed cache and fast-locking mechanism to prevent slot race conditions. The backend runs on AWS EC2 instances behind an Nginx reverse proxy, while the Next.js frontend is deployed on Vercel with 99.9% uptime and auto-scaling.",
         },
       ],
       takeaways: [
-        "Partitioning AutoSpace into 4 microservices with an API Gateway isolated business concerns and improved maintainability.",
-        "Secure HTTP-only cookies combined with short-lived JWTs and refresh rotation provide robust API security.",
-        "PostgreSQL geospatial queries with Haversine distance calculations reliably filter parking options within a 20km radius.",
-        "RabbitMQ message queues decoupled time-intensive tasks like invoice generation and email notifications from synchronous booking flows.",
+        "Map availability is a snapshot. Confirm the slot again when a driver commits.",
+        "Give reservations and payments one clear owner so conflicts have a predictable outcome.",
+        "Keep follow-up work asynchronous and make retries safe to repeat.",
       ],
     },
   },
   {
     slug: "designing-souqrima",
     id: "designing-souqrima",
-    title: "From Figma to Code: Building an E-commerce Platform",
-    subtitle: "Leading the transition from Figma UI/UX design to production code for a multi-vendor e-commerce platform at CK Creatives.",
-    excerpt: "Leading database architecture and UI/UX design in Figma, and translating approved schemas into a full-stack Next.js and TypeScript application.",
+    title: "Souqrima: From Figma to a Cosmetics Storefront",
+    subtitle: "How a shared product model connects the Next.js storefront, the admin portal, and the Expo app.",
+    excerpt: "A Souqrima case study on translating Figma screens into catalogue, inventory, and checkout contracts for web and mobile.",
     category: "ENGINEERING",
-    readingTime: "5 min read",
-    readTime: "5 min read",
+    readingTime: "4 min read",
+    readTime: "4 min read",
     date: "2026",
     publishedAt: "2026",
-    coverImage: "https://cdn.21st.dev/assets/mirror/2a/2ab6ce934d6bf8516dda60e58fad804ac2197ee86111687dae55c72b0040d161.jpg",
-    image: "https://cdn.21st.dev/assets/mirror/2a/2ab6ce934d6bf8516dda60e58fad804ac2197ee86111687dae55c72b0040d161.jpg",
-    altText: "Souqrima e-commerce platform design architecture from Figma to full-stack code",
-    tags: ["Next.js", "Figma", "UI/UX", "TypeScript", "PostgreSQL", "Database Design"],
+    coverImage: "/images/blogs/souqrima-ecommerce.webp",
+    image: "/images/blogs/souqrima-ecommerce.webp",
+    altText: "A desktop display comparing a product wireframe with a cosmetics storefront, beside skincare bottles",
+    tags: ["E-commerce", "Figma", "Next.js", "Expo", "NestJS", "PostgreSQL"],
     content: {
       overview:
-        "Building a multi-vendor e-commerce platform requires careful synchronization between user experience design and underlying database schema architecture. At CK Creatives, I took ownership of Souqrima end-to-end—first designing the full UI/UX system and database architecture, and currently developing the production codebase in Next.js, Node.js, and TypeScript.",
+        "A cosmetics shopper chooses a shade, adds it to the cart, and switches languages before checking out. Each step looks straightforward in Figma. In code, the choice has to refer to the same inventory item, the price must stay consistent, and the layout must handle both English and Arabic. At CK Creatives, I worked across design and database architecture on Souqrima, an Oman-focused commerce platform. Those requirements helped turn the screens into concrete implementation decisions.",
       sections: [
         {
-          heading: "The Role of UI/UX Design and Figma Architecture",
+          heading: "Design the states that change the purchase",
           body:
-            "Before writing application code, jumping straight into frontend development without an established design system inevitably leads to inconsistent spacing, disconnected component states, and costly UI rewrites. In Figma, I established an atomic design system covering color palettes, typography scales, interactive component states, and responsive breakpoints for mobile and desktop screens.",
+            "A product page needs more than a polished default view. Try an unavailable shade, a long product name, and a cart that becomes stale while it is open. Design the messages and recovery actions early. A shopper should know which choice to change and what will happen when they return to the cart. Checking those screens in both languages also exposes layout assumptions around alignment, text length, and direction.",
+        },
+        {
+          heading: "Give the storefront, admin, and mobile app a shared model",
+          body:
+            "Souqrima uses a Next.js storefront, a Vite admin portal, and an Expo app backed by a NestJS API. Shared workspace packages carry types, validation, and API contracts across those clients. The PostgreSQL data model, managed with Drizzle, gives the catalogue, inventory, and order modules a common record. An Omani rial price can be stored as an integer amount in baisa and formatted correctly in each interface, keeping display choices out of the underlying calculation.",
           bullets: [
-            "Standardized UI components for product cards, navigation headers, category drawers, and checkout funnels.",
-            "Created responsive layout grids to ensure effortless browsing across mobile smartphones, tablets, and large displays.",
-            "Mapped customer user journeys from homepage product discovery to filtering, cart reviews, and order completion.",
+            "Use a stable variant identifier across the product page, cart, checkout, and admin screens.",
+            "Agree on which stock messages the API can return so every client handles them consistently.",
+            "Test the same purchase flow in English and Arabic, including long labels and unavailable variants.",
           ],
         },
         {
-          heading: "Database Architecture and Product Data Considerations",
+          heading: "Save the purchase before processing the extras",
           body:
-            "E-commerce data models are notoriously complex due to multi-attribute variants (e.g. sizes, colors, material finishes), dynamic inventory tracking, category hierarchies, and vendor attribution. The database architecture balances relational integrity with catalog flexibility.",
-          bullets: [
-            "Relational Schemas in PostgreSQL: Store core business entities requiring strict consistency—customer accounts, vendor registrations, order invoices, and financial transactions.",
-            "Document Schemas in MongoDB: Store dynamic, deeply nested product specifications, dynamic attribute filters, and customer review aggregates.",
-            "Inventory & Stock Consistency: Enforcing strict transaction isolation so product quantities decrement accurately during concurrent checkout attempts.",
-          ],
-        },
-        {
-          heading: "The Modern Full-Stack Technology Stack",
-          body:
-            "Translating Souqrima's design and schema into an active software platform relies on modern web technologies chosen for developer velocity, SEO performance, and type safety:",
-          bullets: [
-            "Next.js (App Router): Provides server-side rendering (SSR) for high-speed product page loading and search engine indexing, alongside React Server Components.",
-            "TypeScript: Guarantees end-to-end type contracts across API response payloads, database entities, and frontend UI props, eliminating runtime surprises.",
-            "Node.js Backend Services: Delivers high-performance REST APIs for catalog management, shopping cart operations, and vendor admin dashboards.",
-          ],
-        },
-        {
-          heading: "Translating Approved Designs and Schemas into Code",
-          body:
-            "The engineering phase bridges visual tokens into reusable Tailwind CSS utilities and modular React components. Each visual atom from Figma is implemented as a typed React component with explicit prop contracts, ensuring that UI updates in one area of the store never break downstream layouts.",
-          codeBlock: {
-            language: "typescript",
-            filename: "product-variant-types.ts",
-            code: `// Type-Safe Product Schema matching Figma & Database Model
-export interface ProductVariant {
-  sku: string;
-  size: string;
-  color: string;
-  stockCount: number;
-  priceInCents: number;
-  discountPercentage?: number;
-}
-
-export interface ProductCatalogItem {
-  id: string;
-  vendorId: string;
-  title: string;
-  slug: string;
-  categoryHierarchy: string[];
-  variants: ProductVariant[];
-  mediaGallery: string[];
-  isAvailable: boolean;
-}`,
-          },
-        },
-        {
-          heading: "Challenges & Lessons from Cross-Discipline Ownership",
-          body:
-            "Owning both design in Figma and implementation in Next.js provided valuable perspective. Designing the UI first makes you keenly aware of the exact queries required by the frontend—preventing over-fetching and unnecessary API roundtrips. The project is actively ongoing at CK Creatives, with core database models and frontend designs approved and foundational services in active development.",
+            "A transactional outbox records follow-up work alongside the business change, which gives the app a durable record of what needs to be processed. Souqrima uses a dedicated BullMQ worker for tasks involving media, search, and notifications. That lets the buyer get a clear response while the worker handles operations that can finish later. The design question still matters at that boundary. If a result won’t appear straight away, the interface needs to explain what the user can expect.",
+          links: [{ label: "View the Souqrima storefront and architecture", href: "/projects/souqrima" }],
         },
       ],
       takeaways: [
-        "Establishing an atomic design system in Figma before writing code eliminates UI inconsistencies and accelerates engineering.",
-        "Separating relational transaction data from flexible product variant catalogs simplifies query paths.",
-        "TypeScript contracts ensure seamless alignment between database schema definitions and frontend UI props.",
-        "Understanding both design constraints and backend architecture prevents costly schema revisions mid-development.",
+        "Design unavailable, loading, and stale-cart states alongside the happy path.",
+        "Use shared contracts so the same product, variant, and price mean the same thing in every client.",
+        "Keep deferred work visible to users whenever it affects what they see next.",
       ],
     },
   },
   {
     slug: "building-palazhi",
     id: "building-palazhi",
-    title: "Building a Restaurant Operating System from the Ground Up",
-    subtitle: "Delivering an end-to-end restaurant operating system as a solo freelance developer—from requirements gathering to deployment.",
-    excerpt: "Designing, building, and deploying Paalazhi, a full-stack restaurant operating system handling real-time table orders, kitchen dispatch, and Stripe billing.",
+    title: "Paalazhi OS: A Freelance Build for a Busy Restaurant",
+    subtitle: "What it took to connect table orders, menu updates, kitchen handoffs, and receipts for a local juice shop.",
+    excerpt: "Muhammed Rashid P explains how Paalazhi OS models restaurant orders, keeps staff aligned, and handles PDF, QR, and WhatsApp receipts.",
     category: "CLIENT ARCHITECTURE",
-    readingTime: "5 min read",
-    readTime: "5 min read",
+    readingTime: "4 min read",
+    readTime: "4 min read",
     date: "2026",
     publishedAt: "2026",
-    coverImage: "https://cdn.21st.dev/assets/mirror/05/05e8cb2f9105f8b6b5a600e3bf99a9a3f354d4a427f2fa533526cea2cb00e00c.jpg",
-    image: "https://cdn.21st.dev/assets/mirror/05/05e8cb2f9105f8b6b5a600e3bf99a9a3f354d4a427f2fa533526cea2cb00e00c.jpg",
-    altText: "Paalazhi restaurant operating system kitchen display and order management",
-    tags: ["React", "Node.js", "Express", "PostgreSQL", "Stripe", "Freelance", "Client Project"],
+    coverImage: "/images/blogs/paalazhi-restaurant.webp",
+    image: "/images/blogs/paalazhi-restaurant.webp",
+    altText: "A restaurant tablet displaying an order queue near plated Kerala food and a warmly lit dining room",
+    tags: ["Restaurant POS", "Freelance Development", "Next.js", "NestJS", "Prisma", "WhatsApp"],
     content: {
       overview:
-        "Hospitality environments operate under fast-paced, high-pressure conditions where a lost ticket or a five-minute kitchen delay directly harms the customer experience. Between March and July 2026, I worked as a freelance full-stack developer to design, build, and deploy Paalazhi—a custom restaurant operating system built from scratch to streamline dine-in ordering, kitchen dispatch, and payment collection.",
+        "During a busy service, a waiter needs to know whether an order reached the kitchen. The kitchen needs to know what changed. The person closing the table needs a bill that reflects what the guests actually ordered. I built Paalazhi OS as a freelance project for Palazhi Juice Shop around that shared workflow, from managing the menu and tables to tracking orders and preparing receipts.",
       sections: [
         {
-          heading: "Understanding the Realities of Restaurant Operations",
+          heading: "Follow an order through a full service",
           body:
-            "Before writing any code, I spent time understanding the day-to-day operational workflow of restaurant staff. Traditional restaurants often rely on handwritten paper slips or disjointed point-of-sale systems where front-of-house servers, kitchen line cooks, and cashiers operate without real-time coordination. The core challenges were clear:",
+            "Start by mapping a typical order and then follow the exceptions. A table adds another item, a menu item goes out of stock, or a guest asks for a receipt after the table has closed. These situations reveal which information staff need at a glance. In a busy interface, the table, current order status, and next action should be easy to find without opening several screens.",
           bullets: [
-            "Order Confusion: Handwritten order modifications led to prep errors during peak dinner rushes.",
-            "Kitchen Bottlenecks: Head chefs lacked visibility into order priority queues and prep timers.",
-            "Inventory Stockouts: Servers continued selling menu items after key ingredients ran out in the kitchen.",
-            "Billing Delays: Waitstaff had to walk back and forth between registers and dining tables to settle guest checks.",
+            "Review an order while it’s being edited, including notes and late additions.",
+            "Make unavailable menu items clear before staff try to send them to the kitchen.",
+            "Check that a closed order can still produce the correct receipt.",
           ],
         },
         {
-          heading: "Core Functional Modules in Paalazhi",
+          heading: "Give order status a clear source of truth",
           body:
-            "Paalazhi was structured into three tightly integrated workflows:",
-          bullets: [
-            "Table Ordering Workflow: A touch-optimized interface allowing floor staff to select tables, record orders with dietary notes, and transmit tickets directly to the kitchen.",
-            "Synchronized Kitchen Display (KDS): A real-time kitchen screen organizing orders chronologically, categorizing items by prep station, and updating order status with single taps.",
-            "Menu & Inventory Oversight: An administrative portal allowing managers to update prices, modify menu offerings, and mark sold-out items instantly.",
-            "Automated Billing & Checkout: Streamlined check generation with Stripe checkout integration for credit card transactions and receipt printing.",
+            "The Next.js console handles the staff-facing interfaces. A NestJS API owns the rules for menu, tables, and orders, while Prisma and PostgreSQL persist the records. A useful boundary is to have the API decide whether an order can move to its next state. If two devices show different versions of an order, the API can validate the requested change and return the current record for the interface to refresh.",
+        },
+        {
+          heading: "Treat receipts as part of the product",
+          body:
+            "The project supports PDF receipts, QR codes, and a WhatsApp integration. Receipt delivery benefits from having a distinct status from the order itself. If messaging is temporarily unavailable, staff should still be able to see the order and retrieve the receipt. Building the system as the sole developer made these handoff details especially important. The edge cases were as much a part of the brief as the screens.",
+          links: [
+            { label: "View the Paalazhi OS project and technical stack", href: "/projects/paalazhi" },
+            { label: "Read the guide to scoping a freelance web app", href: "/blogs/freelance-web-app-developer-malappuram" },
           ],
-        },
-        {
-          heading: "Backend Business Logic & Order State Machine",
-          body:
-            "To prevent inconsistencies between the dining floor and kitchen line, orders progress through a deterministic, strictly enforced state machine backed by relational integrity in PostgreSQL:",
-          codeBlock: {
-            language: "typescript",
-            filename: "order-lifecycle-state.ts",
-            code: `// Deterministic Order Progression State Machine
-export type OrderStatus = "RECEIVED" | "IN_PREPARATION" | "READY" | "SERVED" | "SETTLED";
-
-export function canTransitionOrder(current: OrderStatus, next: OrderStatus): boolean {
-  const allowedTransitions: Record<OrderStatus, OrderStatus[]> = {
-    RECEIVED: ["IN_PREPARATION"],
-    IN_PREPARATION: ["READY"],
-    READY: ["SERVED"],
-    SERVED: ["SETTLED"],
-    SETTLED: [],
-  };
-
-  return allowedTransitions[current]?.includes(next) ?? false;
-}`,
-          },
-        },
-        {
-          heading: "Full-Stack Implementation and Stack Choices",
-          body:
-            "The platform was engineered using React and Next.js on the frontend, Node.js and Express for backend REST micro-APIs, and a relational PostgreSQL database to ensure bulletproof financial records and transaction logging. Stripe was integrated to handle secure card payments and webhooks.",
-        },
-        {
-          heading: "Lessons Learned as a Sole Developer on a Client Engagement",
-          body:
-            "Operating as the sole developer on a client project requires wearing every hat simultaneously—business analyst, UI designer, systems architect, and QA tester. Delivering Paalazhi reinforced that simplicity and reliability under load matter far more than theoretical complexity. Building clean software that real restaurant staff depend on daily was an invaluable milestone in my engineering journey.",
         },
       ],
       takeaways: [
-        "Direct stakeholder interviews reveal practical operational bottlenecks that cannot be anticipated in isolation.",
-        "Modeling order progression with a deterministic state machine eliminates front-of-house and kitchen desynchronization.",
-        "Relational schemas in PostgreSQL provide the auditability needed for restaurant transactions and inventory counts.",
-        "Sole ownership of a freelance engagement sharpens requirements gathering, scope management, and deployment resilience.",
+        "Design each screen around the next decision a staff member needs to make.",
+        "Validate order state changes in the API so multiple devices share one record.",
+        "Keep the receipt available even when delivery through an external channel fails.",
       ],
     },
   },
   {
     slug: "microservices-and-performance",
     id: "microservices-and-performance",
-    title: "Practical Lessons from Microservices, RabbitMQ and Redis",
-    subtitle: "Architectural insights from microservice boundaries, asynchronous message brokers, and query optimization techniques that reduced API response times by 40%.",
-    excerpt: "Practical insights on microservice service boundaries, RabbitMQ asynchronous queues, Redis caching, and optimizing PostgreSQL queries for high performance.",
+    title: "Faster APIs with PostgreSQL, Redis, and RabbitMQ",
+    subtitle: "A practical sequence for diagnosing slow requests, tuning queries, and moving background work out of the response path.",
+    excerpt: "Learn when to tune PostgreSQL, cache a repeated read in Redis, or queue follow-up work with RabbitMQ, using AutoSpace as an example.",
     category: "SYSTEM DESIGN",
-    readingTime: "7 min read",
-    readTime: "7 min read",
+    readingTime: "4 min read",
+    readTime: "4 min read",
     date: "2026",
     publishedAt: "2026",
-    coverImage: "https://cdn.21st.dev/assets/mirror/44/44bcf2a8cafad29f508d198ab98cae0f6cf50acbc1326a36bf864f2e86f6a89e.jpg",
-    image: "https://cdn.21st.dev/assets/mirror/44/44bcf2a8cafad29f508d198ab98cae0f6cf50acbc1326a36bf864f2e86f6a89e.jpg",
-    altText: "Microservices architecture diagram featuring RabbitMQ message queues and Redis cache",
-    tags: ["Microservices", "RabbitMQ", "Redis", "PostgreSQL", "Performance", "System Design"],
+    coverImage: "/images/blogs/microservices-performance.webp",
+    image: "/images/blogs/microservices-performance.webp",
+    altText: "Isometric server modules connected to an amber message queue, a red cache, and a blue database",
+    tags: ["API Performance", "PostgreSQL", "Redis", "RabbitMQ", "Microservices"],
     content: {
       overview:
-        "Modern backend architectures frequently adopt microservices to solve scaling and organizational challenges. However, distributed systems introduce network boundaries, data synchronization concerns, and latency pitfalls. During my professional experience as a MERN Stack Developer Intern, I implemented microservices with RabbitMQ message brokers, optimized PostgreSQL database queries, and implemented Redis caching—achieving a 40% reduction in API response times on production REST APIs processing 1,000+ requests daily.",
+        "A booking endpoint can feel slow for very different reasons. A search query may scan more rows than expected. A cache may miss on every request. A notification provider might be holding up a response even after the booking succeeds. Start by identifying where the request spends its time. PostgreSQL tuning, Redis, and RabbitMQ solve different parts of that problem.",
       sections: [
         {
-          heading: "When Microservices Are Genuinely Justified",
+          heading: "Measure one request before changing its architecture",
           body:
-            "Microservices should never be chosen merely as a trend. For straightforward CRUD apps with modest traffic, a modular monolith is often simpler and faster to ship. Microservices become justified when different business domains have divergent operational requirements, scaling profiles, or security boundaries. In AutoSpace, separating user authentication from high-frequency parking slot availability and payment transactions allowed each domain to scale and deploy independently without systemic risk.",
+            "Pick a slow endpoint and measure it with realistic data. Separate time spent in the API, database, and external calls. Compare cold and warm runs and check whether slower requests share a filter or input. If a single query dominates, inspect its execution plan and look at row counts, joins, and sort operations. Run the same test after a change so you can tell whether it helped.",
         },
         {
-          heading: "Defining Clean Service Boundaries in AutoSpace",
+          heading: "Tune the query, then cache reads that can go stale",
           body:
-            "A successful distributed topology requires clear, non-overlapping service boundaries:",
+            "A PostgreSQL index is most useful when it matches the filters and sort used by real requests. Keep index write costs in mind, and return only the fields the caller needs. Redis can then help with repeated reads whose results can tolerate being slightly out of date. Define how long each key lives and what happens when the underlying record changes. In AutoSpace, a fast search result can be cached; the booking decision still needs the current state.",
           bullets: [
-            "API Gateway: Central entry point handling SSL, rate limiting, and JWT authentication verification before routing calls downstream.",
-            "Auth Service: Sole authority on user credentials, password hashing, token generation, and role permissions.",
-            "Resource Service: Owns parking lot definitions, geospatial coordinates, slot dimensions, and valet staff availability.",
-            "Booking Service: Manages reservations, slot availability locking, payment handoffs, and cancellation rules.",
+            "Compare execution plans on representative data before and after adding an index.",
+            "Measure cache hit rate with warm and cold requests.",
+            "Test what happens when a cache entry expires or a write invalidates it.",
           ],
         },
         {
-          heading: "Decoupling Synchronous Chains with RabbitMQ",
+          heading: "Use the queue for work the caller can wait for",
           body:
-            "A classic anti-pattern in distributed systems is synchronous chaining: Service A calls Service B over HTTP, which calls Service C, which calls Service D. If any service stalls, latency multiplies and failures cascade. In our architecture, RabbitMQ converts tight temporal coupling into resilient eventual consistency.",
-          codeBlock: {
-            language: "typescript",
-            filename: "rabbitmq-booking-publisher.ts",
-            code: `// Publishing Asynchronous Booking Events via RabbitMQ
-import amqp from "amqplib";
-
-export async function publishBookingEvent(bookingData: object) {
-  const connection = await amqp.connect(process.env.RABBITMQ_URL!);
-  const channel = await connection.createChannel();
-  const exchange = "booking_events";
-
-  await channel.assertExchange(exchange, "fanout", { durable: true });
-  channel.publish(
-    exchange,
-    "",
-    Buffer.from(JSON.stringify(bookingData)),
-    { persistent: true }
-  );
-
-  setTimeout(() => {
-    connection.close();
-  }, 500);
-}`,
-          },
-        },
-        {
-          heading: "Reducing API Response Time by 40% with Redis & PostgreSQL Optimization",
-          body:
-            "In professional backend engineering, latency directly impacts customer retention and infrastructure cost. Through deliberate query tuning and caching, we reduced API response times by 40%:",
-          bullets: [
-            "Targeted PostgreSQL Indexing: Added composite indexes on high-frequency query paths (such as lot_id + booking_status + start_time), eliminating sequential full-table scans.",
-            "Query Profiling with EXPLAIN ANALYZE: Identified slow nested joins and restructured relational queries into efficient batch statements.",
-            "Redis Cache-Aside Pattern: Stored frequently requested facility profiles and active valet availability states in Redis with time-to-live (TTL) expiration, offloading recurrent reads from the primary relational database.",
-            "Scale Milestone: These architectural improvements allowed our production-ready REST APIs to reliably handle 1,000+ requests per day with rock-solid consistency.",
-          ],
-        },
-        {
-          heading: "Granular RBAC and Defensive API Security",
-          body:
-            "Production APIs must defend against unauthorized horizontal and vertical privilege escalation. We developed a comprehensive Role-Based Access Control (RBAC) system supporting Admin, Owner, Manager, and Valet roles with granular permission matrices. Coupled with strict schema validation on all incoming request payloads, the system ensures zero unauthorized data mutations across service boundaries.",
+            "Once the booking record is saved, a RabbitMQ consumer can handle follow-up work independently of the request. Account for retries, repeated delivery, and tasks that fail permanently. Keep enough context in logs to trace the worker event back to the original activity. Service boundaries and message queues can help when each system has a clear owner and reason to run separately. A modular monolith is often the better starting point when one team owns the whole workflow and can ship it together.",
+          links: [{ label: "See how AutoSpace handles search and reservations", href: "/blogs/building-autospace" }],
         },
       ],
       takeaways: [
-        "Microservices succeed only when service boundaries reflect genuine domain independence and differing scaling needs.",
-        "RabbitMQ message queues prevent cascading network failures by converting synchronous calls into asynchronous events.",
-        "Strategic PostgreSQL indexing paired with Redis cache-aside caching reduced API response times by 40%.",
-        "Centralized API Gateways combined with granular RBAC provide robust defense against unauthorized API access.",
+        "Find the slow part of the request before choosing a fix.",
+        "Use Redis for repeated reads with a defined freshness policy.",
+        "Queue follow-up work only when the caller can get a useful response before it finishes.",
       ],
     },
   },
   {
     slug: "full-stack-development-journey",
     id: "full-stack-development-journey",
-    title: "From Frontend Interfaces to Production-Ready Applications",
-    subtitle: "Reflections on evolving from crafting frontend user interfaces to architecting resilient, production-grade full-stack systems.",
-    excerpt: "The progression from frontend development to full-stack ownership across Next.js, Node.js, microservices, and cloud deployments.",
+    title: "What Building Real Projects Taught Me About Full-Stack Development",
+    subtitle: "Lessons from my BCA, AutoSpace, freelance restaurant software, and my work as a Junior Software Engineer.",
+    excerpt: "Muhammed Rashid P shares how building and delivering full-stack projects changed the way he designs, tests, and hands over software.",
     category: "CAREER REFLECTIONS",
-    readingTime: "6 min read",
-    readTime: "6 min read",
+    readingTime: "4 min read",
+    readTime: "4 min read",
     date: "2026",
     publishedAt: "2026",
-    coverImage: "https://cdn.21st.dev/assets/mirror/8d/8d0a29816b1faeb5946abe01b3bfbf0637c4ef2aa2595d9896a738a4db137ebf.jpg",
-    image: "https://cdn.21st.dev/assets/mirror/8d/8d0a29816b1faeb5946abe01b3bfbf0637c4ef2aa2595d9896a738a4db137ebf.jpg",
-    altText: "Full stack engineering journey across Next.js, Node.js, cloud systems, and databases",
-    tags: ["Full Stack", "TypeScript", "Next.js", "Node.js", "Career", "Software Engineering"],
+    coverImage: "/images/blogs/full-stack-journey.webp",
+    image: "/images/blogs/full-stack-journey.webp",
+    altText: "A developer’s desk with an application on one screen, code and deployment activity on another, and an open notebook",
+    tags: ["Full-Stack Development", "Career", "Next.js", "Freelance Development", "Software Engineering"],
     content: {
       overview:
-        "Transitioning from building static user interfaces to designing, deploying, and maintaining production-ready full-stack applications is a transformative progression. It requires shifting your mindset from how an application looks to how data flows, how state persists, how failures are handled, and how infrastructure scales under load. This article reflects on my engineering journey across academic foundations, internships, freelance client deliveries, and production architectures.",
+        "I used to judge my work by how closely a screen matched the design. Working on AutoSpace, Paalazhi, and Souqrima gave me a second set of questions. What happens if two people act at the same time? Can the person using the system recover when something goes wrong? Who will make the next change after I hand it over? Those questions now shape the way I work across frontend, backend, and deployment.",
       sections: [
         {
-          heading: "The Academic Grounding: Computer Applications (BCA)",
+          heading: "My BCA made the database part of the design",
           body:
-            "My journey began during my Bachelor of Computer Application (BCA) studies at the University of Calicut (2022–2025). Coursework in Data Structures, Database Management Systems (DBMS), Web Technologies, and System Design provided the theoretical scaffolding needed to understand what happens beneath modern frameworks. Learning how B-trees organize indexes, how relational normalization prevents anomalies, and how networks transmit packets demystified full-stack software development.",
+            "Studying computer applications introduced me to data structures, relational databases, and the web fundamentals behind the frameworks I use today. Those ideas clicked when I needed to model an actual reservation or order. Now, before choosing a database or writing the interface, I ask which facts need to remain true and which queries the app will run most often.",
         },
         {
-          heading: "The Stack: Next.js, Node.js, and TypeScript",
+          heading: "My internship made failures easier to reason about",
           body:
-            "Over time, my primary technical stack crystallized around Next.js (App Router), Node.js, and TypeScript. TypeScript has become indispensable: sharing type definitions between database models, backend controllers, and React UI components eliminates an entire category of runtime errors and enables fearless refactoring across complex codebases.",
-          bullets: [
-            "React & Next.js: Building fluid, accessible frontend interfaces with server-side rendering (SSR) and optimized bundle delivery.",
-            "Node.js & Express: Architecting high-throughput REST APIs, middleware pipelines, and webhook handlers.",
-            "Tailwind CSS & Shadcn UI: Crafting responsive, accessible design systems that feel modern and performant.",
+            "AutoSpace gave me a concrete example of the difference between a fast screen and a dependable workflow. Nearby parking search and a confirmed reservation look related to a driver, but they have different rules for freshness and consistency. Working with APIs, PostgreSQL, Redis, and RabbitMQ taught me to trace the full path from a user action to a stored result. It also taught me to ask where the interface should show that work is still pending.",
+        },
+        {
+          heading: "Freelance work made handover part of the job",
+          body:
+            "On Paalazhi OS, I had to understand how staff worked, design the workflow, and deliver a system they could use. A useful handover explains how to update the menu, where orders and receipts live, and what to check when something fails. That kind of documentation is easier to write when decisions are recorded during the work and the screens use the same terms the client uses.",
+        },
+        {
+          heading: "What I’m applying at CK Creatives",
+          body:
+            "As a Junior Software Engineer at CK Creatives, I work on products including Souqrima and Thynck-OS, alongside client storefronts. Souqrima brings design and data modelling together across a storefront, admin portal, and mobile app. My goal for each piece of work is to make the next change easier: a clearer contract between modules, an interface that handles exceptions, or a deployment another developer can understand.",
+          links: [
+            { label: "View my experience timeline", href: "/experience" },
+            { label: "Explore my web and app development projects", href: "/projects" },
           ],
-        },
-        {
-          heading: "Deepening the Data Layer: PostgreSQL, MongoDB, and Redis",
-          body:
-            "A crucial turning point for any developer is mastering data storage beyond basic CRUD operations. Understanding when to use relational PostgreSQL for transactional ledger integrity, when to leverage MongoDB for flexible documents, and how Redis delivers sub-millisecond caching and rate limiting is what elevates code from a prototype to production-grade software.",
-        },
-        {
-          heading: "Lessons Across Internships and Freelance Engagements",
-          body:
-            "My experience has been forged across real-world environments with distinct constraints:",
-          bullets: [
-            "MERN Stack Developer Intern (Jul 2025 – Mar 2026): Architected microservices with RabbitMQ, optimized PostgreSQL queries and Redis caching for a 40% latency reduction, and built geospatial search APIs.",
-            "Freelance Full Stack Developer (Mar 2026 – Jul 2026): Solely designed, built, and launched Paalazhi restaurant operating system for a client, managing requirements through deployment.",
-            "Full Stack Developer Intern at CK Creatives (Jul 2026 – Present): Building Thynck-OS (internal CRM with WhatsApp sales automation), leading end-to-end design and development of Souqrima e-commerce, and delivering client storefronts.",
-          ],
-        },
-        {
-          heading: "Cloud Infrastructure & Deployment Realities",
-          body:
-            "Code is not finished until it is running reliably in production. Deploying applications across AWS EC2 instances with Nginx reverse proxies, configuring Linux server environments, setting up automated CI/CD pipelines, and hosting frontend applications on Vercel with 99.9% uptime taught me the critical importance of observability, error boundaries, and environment isolation.",
-        },
-        {
-          heading: "Looking Forward: Distributed Systems and System Design",
-          body:
-            "Software engineering is a discipline of continuous growth. My ongoing technical interests focus on distributed systems, event-driven architectures, cloud scalability, and high-performance backend design. With over 10+ full-stack applications deployed and 100+ GitHub contributions, the goal remains unchanged: writing clean, maintainable code that solves real problems with uncompromising quality.",
         },
       ],
       takeaways: [
-        "End-to-end type safety with TypeScript creates a shared contract between database schemas and client interfaces.",
-        "Choosing the right database for the right workload (relational vs document vs cache) is fundamental to application reliability.",
-        "Deploying and monitoring production applications on AWS EC2 and Vercel builds deep empathy for operational resilience.",
-        "Consistent hands-on building across client engagements and internships is the most effective way to master software engineering.",
+        "Follow one user action through the UI, API, database, and any worker that runs afterward.",
+        "Design for everyday failures while the product is still easy to change.",
+        "Treat handover and operating instructions as part of the deliverable.",
       ],
     },
   },

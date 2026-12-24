@@ -9,6 +9,7 @@ import { FloatingDock } from "@/components/dock/FloatingDock";
 import { RouteTransitionLoader } from "@/components/ui/RouteTransitionLoader";
 import { ThemeTransitionLoader } from "@/components/ui/ThemeTransitionLoader";
 import { CursorFollower } from "@/components/ui/cursor-follower";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -36,9 +37,9 @@ const kalam = Kalam({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammed Rashid | Full Stack & Distributed Systems Developer",
-  description:
-    "Portfolio of Muhammed Rashid, Full Stack Developer from Kerala. Building performant web applications and distributed systems with Next.js, Node.js, PostgreSQL, MongoDB, Redis, and AWS.",
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME} | Freelance Web & App Developer in Malappuram`,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -48,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${interTight.variable} ${jetbrainsMono.variable} ${fraunces.variable} ${kalam.variable}`}
     >
@@ -72,8 +73,8 @@ export default function RootLayout({
       <body className="antialiased min-h-screen selection:bg-[var(--accent)] selection:text-white font-sans">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange={true}
         >
           <React.Suspense fallback={null}>

@@ -483,6 +483,7 @@ export default function StackSpread({
       <section
         aria-labelledby="mobile-works-heading"
         className="min-h-dvh bg-neutral-100 px-4 pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] text-neutral-900 md:hidden [@media(pointer:coarse)]:block dark:bg-neutral-950 dark:text-neutral-50"
+        style={{ backgroundColor: bgColor }}
       >
         <div className="mx-auto max-w-5xl">
           <h1 id="mobile-works-heading" className="text-balance text-4xl font-light tracking-tight sm:text-5xl">

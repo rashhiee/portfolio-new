@@ -21,11 +21,14 @@ export function ProjectsClient() {
 
   return (
     <>
-      <StackSpread
-        items={stackItems}
-        title="Selected Works."
-        subtitle="Select a project to see how it was built."
-      />
+      <div className="relative z-10">
+        <StackSpread
+          items={stackItems}
+          title="Selected Works."
+          subtitle="Select a project to see how it was built."
+          bgColor="transparent"
+        />
+      </div>
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => router.replace("/projects", { scroll: false })}

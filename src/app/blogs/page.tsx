@@ -3,9 +3,10 @@ import { PhotoGallery } from "@/components/ui/gallery";
 import { ParallaxPageBackground } from "@/components/ui/ParallaxPageBackground";
 
 export const metadata: Metadata = {
-  title: "Engineering Insights & Articles | Muhammed Rashid",
+  title: "Web Development & Freelance Guides | Muhammed Rashid P",
   description:
-    "Technical deep dives into microservices, high-concurrency systems, full-stack architecture, and production deployments by Muhammed Rashid.",
+    "Freelance web and app development advice for Malappuram businesses, plus practical articles on e-commerce, web apps, and software engineering.",
+  alternates: { canonical: "/blogs" },
 };
 
 export default function BlogsPage() {

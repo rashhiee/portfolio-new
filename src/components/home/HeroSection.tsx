@@ -140,12 +140,12 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
 
           {/* Bio Text */}
           <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-sans">
-            Hey, I&apos;m{" "}
+            I&apos;m{" "}
             <span className="font-handwriting italic text-xl text-neutral-900 dark:text-neutral-100">
-              Rashid
+              Muhammed Rashid P
             </span>
-            . I design and build interfaces where creativity meets serious engineering.
-            From clean interfaces to scalable backend workflows, I care about how it looks, feels, and works.
+            , a freelance web and app developer serving Malappuram, Kerala. I build business websites,
+            e-commerce storefronts, and custom web apps for bookings, orders, and everyday operations.
           </p>
 
           {/* Action Row: "Let's Talk" Button + GitHub Icon */}

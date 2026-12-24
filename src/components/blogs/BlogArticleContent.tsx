@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Check, Copy, CheckCircle2 } from "lucide-react";
 import type { BlogPost } from "@/data/blogs";
 
@@ -94,6 +95,21 @@ export function BlogArticleContent({ post }: BlogArticleContentProps) {
                 {section.bullets.map((bullet, bIdx) => (
                   <li key={bIdx} className="pl-1">
                     {bullet}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {section.links && (
+              <ul className="space-y-2 text-sm sm:text-base">
+                {section.links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="font-medium text-rose-700 underline underline-offset-4 hover:text-rose-900 dark:text-rose-300 dark:hover:text-rose-100"
+                    >
+                      {label}
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -19,7 +19,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
     () => false
   );
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  const isDark = mounted && resolvedTheme === "dark";
 
   const toggleTheme = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -49,7 +49,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
           isAnimating ? "scale-90 rotate-45" : ""
         }`}
       >
-        {mounted && !isDark ? (
+        {!isDark ? (
           <Moon className="size-5 text-foreground transition-transform duration-200 ease-out group-hover:scale-125" />
         ) : (
           <Sun className="size-5 text-foreground transition-transform duration-200 ease-out group-hover:scale-125" />
