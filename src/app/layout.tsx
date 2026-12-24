@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter_Tight, JetBrains_Mono, Fraunces, Kalam } from "next/font/google";
 import * as React from "react";
 import "./globals.css";
@@ -53,24 +54,17 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${interTight.variable} ${jetbrainsMono.variable} ${fraunces.variable} ${kalam.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const params = new URLSearchParams(window.location.search);
-                const themeParam = params.get('theme');
-                if (themeParam === 'light' || themeParam === 'dark') {
-                  document.documentElement.classList.remove('light', 'dark');
-                  document.documentElement.classList.add(themeParam);
-                  localStorage.setItem('theme', themeParam);
-                }
-              } catch (e) {}
-            `,
-          }}
-        />
-      </head>
       <body className="antialiased min-h-screen selection:bg-[var(--accent)] selection:text-white font-sans">
+        <Script id="theme-from-url" strategy="beforeInteractive">
+          {`try {
+            const themeParam = new URLSearchParams(window.location.search).get('theme');
+            if (themeParam === 'light' || themeParam === 'dark') {
+              document.documentElement.classList.remove('light', 'dark');
+              document.documentElement.classList.add(themeParam);
+              localStorage.setItem('theme', themeParam);
+            }
+          } catch {}`}
+        </Script>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

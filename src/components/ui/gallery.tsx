@@ -150,6 +150,7 @@ export const PhotoGallery = ({
               src={FREELANCE_GUIDE.coverImage}
               alt=""
               fill
+              loading="eager"
               sizes="(min-width: 896px) 424px, (min-width: 640px) 50vw, 100vw"
               className="object-cover"
             />

@@ -1,0 +1,57 @@
+.scene,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  overflow: hidden;
+  background-position: 42% 50%;
+  background-size: cover;
+}
+
+.video {
+  object-position: 42% 50%;
+}
+
+.day {
+  background-image: url("/images/elsewhere/day.webp");
+}
+
+.night {
+  background-image: url("/images/elsewhere/night.webp");
+}
+
+.shade {
+  background:
+    radial-gradient(ellipse 58% 56% at 10% 4%, rgb(0 0 0 / 58%), transparent),
+    linear-gradient(180deg, rgb(0 0 0 / 32%), rgb(0 0 0 / 10%) 35%, transparent 57%, rgb(0 0 0 / 22%));
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .scene {
+    background-position: center;
+  }
+
+  .video {
+    object-position: center;
+  }
+
+  .day {
+    background-image: url("/images/elsewhere/day-mobile.webp");
+  }
+
+  .night {
+    background-image: url("/images/elsewhere/night-mobile.webp");
+  }
+
+  .shade {
+    background: linear-gradient(180deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 44%) 28%, transparent 53%, rgb(0 0 0 / 23%));
+  }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+  .shade {
+    background: linear-gradient(90deg, rgb(4 9 12 / 89%), rgb(4 9 12 / 63%) 49%, rgb(4 9 12 / 12%));
+  }
+}

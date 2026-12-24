@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { CvDownload } from "@/components/home/CvDownload";
+import { ElsewhereHero } from "@/components/ui/elsewhere-hero";
 
 function WhatsappIcon({ className = "size-5" }: { className?: string }) {
   return (
@@ -98,39 +98,14 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
   }, [isContactOpen]);
 
   return (
-    <section className="relative flex min-h-svh w-full items-start overflow-hidden sm:min-h-dvh">
-      {/* ── Background Illustration (Pure Images: Light & Dark Mode) ──── */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-        {/* Light Mode Pure Image */}
-        <Image
-          src="/computerfield2.webp"
-          alt="Developer working on laptop on hillside sketch"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center hero-image-light dark:hidden select-none"
-        />
-
-        {/* Dark Mode Pure Image */}
-        <Image
-          src="/darkmodecomputer1.webp"
-          alt="Developer working on laptop on hillside dark mode"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center hero-image-dark hidden dark:block select-none"
-        />
-      </div>
-
-      {/* ── Content Layer (Top-Left Aligned with Generous Margins) ──────── */}
+    <ElsewhereHero>
       <div className="relative z-10 w-full h-full pointer-events-none flex flex-col justify-start">
-        <div className="space-y-4 px-4 pt-12 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-12 sm:pt-20 md:px-20 md:pt-24 lg:px-28 lg:pt-28">
-          {/* Heading + Clean Outlined Badge with Black Text in Light Mode */}
+        <div className="space-y-4 px-4 pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-12 sm:pt-14 md:px-20 lg:px-28 lg:pt-20 [@media(max-height:500px)_and_(orientation:landscape)]:space-y-2 [@media(max-height:500px)_and_(orientation:landscape)]:pt-5">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
-            <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2rem)] sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
+            <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2rem)] sm:text-4xl md:text-5xl font-normal tracking-tight text-white">
               Full Stack Developer
             </h1>
-            <span className="col-start-1 row-start-2 justify-self-start font-sans text-xs font-medium border border-black/80 dark:border-neutral-500 rounded-full px-3 py-0.5 text-black dark:text-neutral-200 select-none lg:col-start-2 lg:row-start-1">
+            <span className="col-start-1 row-start-2 justify-self-start rounded-full border border-white/50 bg-black/30 px-3 py-0.5 font-sans text-xs font-medium text-white select-none lg:col-start-2 lg:row-start-1">
               Open to work
             </span>
             <div className="pointer-events-auto col-start-2 row-start-1 justify-self-end lg:col-start-3">
@@ -139,9 +114,9 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
           </div>
 
           {/* Bio Text */}
-          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl font-sans">
+          <p className="max-w-xl font-sans text-sm leading-relaxed text-neutral-50 sm:text-base">
             I&apos;m{" "}
-            <span className="font-handwriting italic text-xl text-neutral-900 dark:text-neutral-100">
+            <span className="font-handwriting text-xl italic text-white">
               Muhammed Rashid P
             </span>
             , a freelance web and app developer serving Malappuram, Kerala. I build business websites,
@@ -161,7 +136,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
                 aria-expanded={isContactOpen}
                 aria-controls="home-contact-channels"
                 aria-label="Let's Talk - Contact channels"
-                className="min-h-11 px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-full font-mono text-xs sm:text-sm tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                className="min-h-11 px-4 py-2 bg-white text-black rounded-full font-mono text-xs sm:text-sm tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all"
               >
                 Let&apos;s Talk
               </button>
@@ -221,7 +196,7 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex size-11 items-center justify-center text-black dark:text-white hover:opacity-70 active:scale-95 transition-opacity cursor-pointer"
+                className="flex size-11 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/65 active:scale-95 transition-colors cursor-pointer"
                 href="https://github.com/rashhiee"
                 aria-label="GitHub (rashhiee)"
               >
@@ -239,6 +214,6 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
           </div>
         </div>
       </div>
-    </section>
+    </ElsewhereHero>
   );
 }

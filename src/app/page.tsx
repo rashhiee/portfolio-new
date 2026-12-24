@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | Freelance Web & App Developer in Malappuram`,
     description: SITE_DESCRIPTION,
     locale: "en_IN",
-    images: [{ url: "/computerfield2.webp", alt: "Illustration of a developer working on a hillside" }],
+    images: [{ url: "/images/elsewhere/share.webp", width: 1200, height: 630, alt: "A desktop computer in a sunlit meadow beneath a large moon" }],
   },
   twitter: { card: "summary_large_image" },
 };
