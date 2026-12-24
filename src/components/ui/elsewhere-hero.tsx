@@ -13,6 +13,11 @@ import {
 import styles from "./elsewhere-hero.module.css";
 
 const PORTRAIT_QUERY = "(max-aspect-ratio: 4/5)";
+const UHD_QUERY = [
+  "(min-width: 1921px)",
+  "(min-width: 1440px) and (min-resolution: 1.5dppx)",
+  "(min-width: 1024px) and (min-resolution: 2dppx)",
+].join(", ");
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 // Original Elsewhere footage supplied with @gughigug's 21st.dev component.
@@ -78,9 +83,10 @@ function SceneVideo({ src, paused }: { src: string; paused: boolean }) {
 export function ElsewhereHero({ children }: { children: ReactNode }) {
   const { resolvedTheme } = useTheme();
   const portrait = useMediaMatch(PORTRAIT_QUERY);
+  const ultraHD = useMediaMatch(UHD_QUERY);
   const reducedMotion = useMediaMatch(REDUCED_MOTION_QUERY);
   const [paused, setPaused] = useState(false);
-  const suffix = portrait ? "-mobile" : "";
+  const suffix = portrait ? "-mobile" : ultraHD ? "-4k" : "";
 
   return (
     <section className="relative isolate flex min-h-svh w-full items-start overflow-hidden bg-[#0a0d08] text-white sm:min-h-dvh">
