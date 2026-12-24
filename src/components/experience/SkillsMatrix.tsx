@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SKILLS_DATA, SkillCategory, SkillItem } from "@/data/experience";
-import { CheckCircle2, Compass, Layers, Search, Server, Shield, Cpu, Cloud } from "lucide-react";
+import { Search, Server, Shield, Cpu, Cloud } from "lucide-react";
 
 export function SkillsMatrix() {
   const shouldReduceMotion = useReducedMotion();
@@ -50,7 +50,7 @@ export function SkillsMatrix() {
         <div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              // STACK ARCHITECTURE
+              {"// STACK ARCHITECTURE"}
             </span>
             <span className="rounded bg-[var(--accent)]/10 px-2 py-0.5 font-mono text-[10px] text-[var(--accent)] border border-[var(--accent)]/20">
               CAPABILITY MATRIX

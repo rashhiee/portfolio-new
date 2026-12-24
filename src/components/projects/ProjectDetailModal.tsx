@@ -6,14 +6,9 @@ import { ProjectItem } from "@/data/projects";
 import {
   X,
   ExternalLink,
-  Server,
-  Layers,
   Database,
   CheckCircle2,
-  Cpu,
-  Radio,
   Network,
-  ShieldCheck,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 
@@ -46,7 +41,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-80 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
           initial={false}
@@ -163,25 +158,55 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
             </div>
 
-            {/* Action Buttons with [ADD LINK] Placeholders */}
+            {/* Action Buttons: Render clickable links when available, or [ADD LINK] placeholders */}
             <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row gap-3">
-              {/* Live Demo Action */}
-              <div className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono">
-                <span className="text-[var(--fg-primary)] font-medium">Live Deployment</span>
-                <span className="inline-flex items-center gap-1 text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                  <ExternalLink className="h-3 w-3" />
-                  <span>[ADD LINK]</span>
-                </span>
-              </div>
+              {/* Live Deployment Action */}
+              {project.liveUrl && project.liveUrl !== "[ADD LINK]" ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono hover:border-[var(--accent)] transition-colors"
+                >
+                  <span className="text-[var(--fg-primary)] font-medium">Live Deployment</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold">
+                    <span>Visit</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
+              ) : (
+                <div className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono">
+                  <span className="text-[var(--fg-primary)] font-medium">Live Deployment</span>
+                  <span className="inline-flex items-center gap-1 text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    <ExternalLink className="h-3 w-3" />
+                    <span>[ADD LINK]</span>
+                  </span>
+                </div>
+              )}
 
               {/* GitHub Repo Action */}
-              <div className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono">
-                <span className="text-[var(--fg-primary)] font-medium">Source Code Repository</span>
-                <span className="inline-flex items-center gap-1 text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                  <GithubIcon className="h-3 w-3" />
-                  <span>[ADD LINK]</span>
-                </span>
-              </div>
+              {project.githubUrl && project.githubUrl !== "[ADD LINK]" ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono hover:border-[var(--accent)] transition-colors"
+                >
+                  <span className="text-[var(--fg-primary)] font-medium">Source Code Repository</span>
+                  <span className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold">
+                    <GithubIcon className="h-3 w-3" />
+                    <span>GitHub</span>
+                  </span>
+                </a>
+              ) : (
+                <div className="flex-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs font-mono">
+                  <span className="text-[var(--fg-primary)] font-medium">Source Code Repository</span>
+                  <span className="inline-flex items-center gap-1 text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    <GithubIcon className="h-3 w-3" />
+                    <span>[ADD LINK]</span>
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </motion.div>

@@ -56,7 +56,7 @@ export function FloatingDock() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [router]);
+  }, [pathname, router]);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-70 pointer-events-none flex justify-center">

@@ -8,6 +8,7 @@ import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { FloatingDock } from "@/components/dock/FloatingDock";
 import { RouteTransitionLoader } from "@/components/ui/RouteTransitionLoader";
 import { ThemeTransitionLoader } from "@/components/ui/ThemeTransitionLoader";
+import { CursorFollower } from "@/components/ui/cursor-follower";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -81,6 +82,7 @@ export default function RootLayout({
           </React.Suspense>
           <ThemeTransitionLoader />
           <NoiseOverlay />
+          <CursorFollower />
           <main className="relative w-full flex flex-col">
             {children}
           </main>

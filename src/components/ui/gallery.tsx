@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useMotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BLOG_POSTS, type BlogPost } from "@/data/blogs";
+import { BLOG_POSTS } from "@/data/blogs";
 
 type Direction = "left" | "right";
 
@@ -274,16 +274,10 @@ export const CollageCard = ({
   width: number;
   height: number;
 }) => {
-  const [rotation, setRotation] = React.useState<number>(0);
+  const rotation = (item.id % 2 === 0 ? 1 : -1) * (1.5 + (item.id % 3));
   const [isHovered, setIsHovered] = React.useState(false);
   const x = useMotionValue(width / 2);
   const y = useMotionValue(height / 2);
-
-  React.useEffect(() => {
-    // Subtle initial rotation
-    const baseRot = (item.id % 2 === 0 ? 1 : -1) * (1.5 + (item.id % 3));
-    setRotation(baseRot);
-  }, [item.id]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLAnchorElement>) {
     const rect = e.currentTarget.getBoundingClientRect();

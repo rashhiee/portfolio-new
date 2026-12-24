@@ -120,20 +120,19 @@ interface ContactPopoverProps {
   defaultOpen?: boolean;
 }
 
+const subscribeToInitialUrl = () => () => {};
+
 export function ContactPopover({ defaultOpen = false }: ContactPopoverProps) {
-  const [isOpen, setIsOpen] = React.useState(defaultOpen);
+  const openFromUrl = React.useSyncExternalStore(
+    subscribeToInitialUrl,
+    () => new URLSearchParams(window.location.search).get("contact") === "open",
+    () => false,
+  );
+  const [openOverride, setIsOpen] = React.useState<boolean | null>(null);
+  const isOpen = openOverride ?? (defaultOpen || openFromUrl);
   const [activeTooltip, setActiveTooltip] = React.useState<string | null>(null);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
-
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("contact") === "open") {
-        setIsOpen(true);
-      }
-    }
-  }, []);
 
   React.useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

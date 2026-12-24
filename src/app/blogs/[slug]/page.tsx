@@ -5,7 +5,7 @@ import { BlogBreadcrumbs } from "@/components/blogs/BlogBreadcrumbs";
 import { BlogArticleHero } from "@/components/blogs/BlogArticleHero";
 import { BlogArticleContent } from "@/components/blogs/BlogArticleContent";
 import { BlogArticleFooter } from "@/components/blogs/BlogArticleFooter";
-import { AestheticDesktopBackground } from "@/components/ui/AestheticDesktopBackground";
+import { ParallaxPageBackground } from "@/components/ui/ParallaxPageBackground";
 
 interface BlogPageProps {
   params: Promise<{ slug: string }>;
@@ -58,9 +58,9 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   const related = getRelatedBlogs(post.slug, 3);
 
   return (
-    <main className="w-full min-h-screen pt-4 pb-28 font-sans selection:bg-rose-500 selection:text-white relative">
-      {/* Aesthetic Four-Corner Background (Desktop Light Mode Only) */}
-      <AestheticDesktopBackground />
+    <div className="w-full min-h-screen pt-4 pb-28 font-sans selection:bg-rose-500 selection:text-white relative [--bg-primary:#F5F3EE] dark:[--bg-primary:#0A0A0A]">
+      {/* Off-white & Black Parallax Floating Background (Light & Dark Modes) */}
+      <ParallaxPageBackground />
 
       <div className="relative z-10 w-full">
         {/* Top Breadcrumbs */}
@@ -75,6 +75,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         {/* Footer Navigation & Related Articles */}
         <BlogArticleFooter relatedPosts={related} />
       </div>
-    </main>
+    </div>
   );
 }

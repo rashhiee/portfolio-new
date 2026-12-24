@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { TrainWindow } from "@/components/experience/TrainWindow";
 import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
-import { AestheticDesktopBackground } from "@/components/ui/AestheticDesktopBackground";
+import { ParallaxPageBackground } from "@/components/ui/ParallaxPageBackground";
 
 export const metadata: Metadata = {
   title: "Experience | The Journey So Far",
@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="w-full flex justify-center items-start overflow-hidden relative">
-      {/* Aesthetic Four-Corner Background (Desktop Light Mode Only) */}
-      <AestheticDesktopBackground />
+    <div className="w-full min-h-screen flex justify-center items-start overflow-hidden relative [--bg-primary:#F5F3EE] dark:[--bg-primary:#0A0A0A]">
+      {/* Off-white & Black Parallax Floating Background (Light & Dark Modes) */}
+      <ParallaxPageBackground />
 
       <div className="w-full max-w-5xl relative z-10">
         <section className="w-full flex flex-col justify-center items-center py-10">

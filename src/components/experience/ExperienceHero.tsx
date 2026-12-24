@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { EXPERIENCES, ExperienceItem } from "@/data/experience";
-import { Terminal, Cpu, Radio, Activity, CheckCircle2, ChevronRight, Layers } from "lucide-react";
+import { EXPERIENCES } from "@/data/experience";
+import { Cpu, Activity, ChevronRight, Layers } from "lucide-react";
 
 export function ExperienceHero() {
   const shouldReduceMotion = useReducedMotion();

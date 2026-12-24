@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { EXPERIENCES, ExperienceItem } from "@/data/experience";
 import {
   Calendar,
@@ -10,12 +10,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Code2,
-  Terminal,
 } from "lucide-react";
 
 export function CircuitTimeline() {
-  const shouldReduceMotion = useReducedMotion();
-
   const getIcon = (type: ExperienceItem["type"]) => {
     switch (type) {
       case "education":
@@ -37,7 +34,7 @@ export function CircuitTimeline() {
         <div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              // CHRONOLOGICAL BUS
+              {"// CHRONOLOGICAL BUS"}
             </span>
             <span className="rounded bg-[var(--accent)]/10 px-2 py-0.5 font-mono text-[10px] text-[var(--accent)] border border-[var(--accent)]/20">
               PCB TRACE TOPOLOGY
@@ -66,7 +63,6 @@ export function CircuitTimeline() {
         {/* Milestone Nodes */}
         <div className="space-y-10 sm:space-y-12">
           {EXPERIENCES.map((exp, idx) => {
-            const isFirst = idx === 0;
             return (
               <motion.div
                 key={exp.id}
@@ -106,7 +102,7 @@ export function CircuitTimeline() {
                       <div className="flex items-center gap-1.5 text-[var(--accent)] font-semibold">
                         {getIcon(exp.type)}
                         <span className="uppercase tracking-wider">
-                          IC-0{idx + 1} // {exp.type}
+                          IC-0{idx + 1} {"//"} {exp.type}
                         </span>
                       </div>
                       <span className="text-[var(--border-subtle)]">•</span>

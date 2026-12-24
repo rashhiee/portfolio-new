@@ -55,7 +55,7 @@ interface ExperienceItem {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    title: "Full Stack Developer Intern",
+    title: "Junior Software Engineer",
     timeline: "Jul 2026 – Present",
     company: "CK Creatives",
     avatarType: "badge",
@@ -66,7 +66,7 @@ const EXPERIENCES: ExperienceItem[] = [
     description:
       "Building Thynck-OS, the company's internal WhatsApp-integrated CRM automation product for sales workflows. Owning end-to-end design and development of Souqrima, an e-commerce platform — led database architecture and Figma UI design, now building out the codebase. Delivered a client website for DefensePly International LLP from a brand kit, and built custom Shopify storefront/theme solutions for client engagements.",
     project: {
-      link: "/projects#souqrima",
+      link: "/projects/souqrima",
       show: true,
     },
   },
@@ -79,7 +79,7 @@ const EXPERIENCES: ExperienceItem[] = [
     description:
       "Designed and built Paalazhi, a full-stack restaurant operating system independently for a client — covering real-time table ordering, backend business logic, menu/inventory workflows, and deployment. Managed the project end-to-end as sole developer, from requirements through delivery.",
     project: {
-      link: "/projects#paalazhi",
+      link: "/projects/paalazhi",
       show: true,
     },
   },
@@ -95,7 +95,7 @@ const EXPERIENCES: ExperienceItem[] = [
     description:
       "Built production-ready REST APIs processing 1,000+ requests/day with input validation, JWT authentication, and robust error handling. Implemented microservices architecture with RabbitMQ message queuing for async task processing and event-driven workflows. Developed comprehensive RBAC systems supporting Admin, Owner, Manager, and Valet roles with granular permissions. Optimized PostgreSQL queries and implemented Redis caching, reducing API response time by 40%. Designed geospatial search APIs with proximity filtering (20km radius) and integrated Stripe payments and Google Maps.",
     project: {
-      link: "/projects#autospace",
+      link: "/projects/autospace",
       show: true,
     },
   },

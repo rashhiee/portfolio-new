@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PhotoGallery } from "@/components/ui/gallery";
-import { AestheticDesktopBackground } from "@/components/ui/AestheticDesktopBackground";
+import { ParallaxPageBackground } from "@/components/ui/ParallaxPageBackground";
 
 export const metadata: Metadata = {
   title: "Engineering Insights & Articles | Muhammed Rashid",
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 
 export default function BlogsPage() {
   return (
-    <main className="w-full min-h-screen overflow-hidden pb-20 font-sans relative">
-      {/* Aesthetic Four-Corner Background (Desktop Light Mode Only) */}
-      <AestheticDesktopBackground />
+    <div className="w-full min-h-screen overflow-hidden pb-20 font-sans relative [--bg-primary:#F5F3EE] dark:[--bg-primary:#0A0A0A]">
+      {/* Off-white & Black Parallax Floating Background (Light & Dark Modes) */}
+      <ParallaxPageBackground />
 
       <div className="relative z-10 w-full">
         <PhotoGallery />
       </div>
-    </main>
+    </div>
   );
 }

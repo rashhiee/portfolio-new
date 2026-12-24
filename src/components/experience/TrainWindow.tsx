@@ -5,19 +5,21 @@ import Image from "next/image";
 import { motion, useMotionValue, useDragControls, animate } from "framer-motion";
 import { useTheme } from "next-themes";
 
+const subscribeToHydration = () => () => {};
+
 export function TrainWindow() {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
   const [containerHeight, setContainerHeight] = React.useState(0);
   const [isShutterOpen, setIsShutterOpen] = React.useState(false);
   const [hasInteracted, setHasInteracted] = React.useState(false);
   const y = useMotionValue(0);
   const dragControls = useDragControls();
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const isDark = mounted ? resolvedTheme === "dark" : false;
   // Shutter can slide between fully closed (0) and fully open (-(containerHeight - 30))

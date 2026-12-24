@@ -2,12 +2,13 @@
 
 // A portfolio index built as a wheel you turn.
 import * as React from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export interface WorksWheelItem {
   /** Project/article name. Shown beside the front card and in the index. */
   title: string;
-  /** Cover art. Any src an <img> takes. */
+  /** Cover art from the public directory or a configured remote host. */
   image: string;
   /** Where the card links to. Omit for a wheel that only browses. */
   href?: string;
@@ -26,7 +27,7 @@ export interface WorksWheelProps extends Omit<
   items: WorksWheelItem[];
   /** Sits in the middle of the ring. @default undefined */
   label?: string;
-  /** Label on the card's hover affordance. Omit to drop it. @default undefined */
+  /** Label for the details button. @default "View Details" */
   action?: string;
   /** Optional callback fired when an item is clicked */
   onItemSelect?: (item: WorksWheelItem, index: number) => void;
@@ -189,7 +190,10 @@ export function WorksWheel({
       }
 
       if (labelRef.current) labelRef.current.style.opacity = String(1 - m);
-      if (titleRef.current) titleRef.current.style.opacity = String(m);
+      if (titleRef.current) {
+        titleRef.current.style.opacity = String(m);
+        titleRef.current.style.pointerEvents = m > 0.5 ? "auto" : "none";
+      }
       const near = clamp(Math.round(pos), 0, last);
       setActive((prev) => (prev === near ? prev : near));
     };
@@ -227,6 +231,7 @@ export function WorksWheel({
 
   const drag = React.useRef<number | null>(null);
   const dragDistance = React.useRef(0);
+  const capturedPointer = React.useRef(false);
   const settling = React.useRef(0);
 
   return (
@@ -250,23 +255,51 @@ export function WorksWheel({
         onPointerDown={(event) => {
           drag.current = event.clientY;
           dragDistance.current = 0;
-          event.currentTarget.setPointerCapture(event.pointerId);
+          capturedPointer.current = false;
         }}
         onPointerMove={(event) => {
           if (drag.current === null) return;
           const delta = drag.current - event.clientY;
           dragDistance.current += Math.abs(delta);
+          if (dragDistance.current > 6 && !capturedPointer.current) {
+            capturedPointer.current = true;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
           to(target.current + delta / DRAG_UNITS);
           drag.current = event.clientY;
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
           drag.current = null;
+          if (
+            capturedPointer.current &&
+            event.currentTarget.hasPointerCapture(event.pointerId)
+          ) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+          capturedPointer.current = false;
           if (target.current > 1) to(Math.round(target.current));
+        }}
+        onPointerCancel={(event) => {
+          drag.current = null;
+          if (
+            capturedPointer.current &&
+            event.currentTarget.hasPointerCapture(event.pointerId)
+          ) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+          capturedPointer.current = false;
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
           else if (event.key === "ArrowUp") to(Math.round(target.current) - 1);
-          else return;
+          else if (
+            event.key === "Enter" &&
+            turn.current >= 0.8 &&
+            onItemSelect &&
+            items[active]
+          ) {
+            onItemSelect(items[active], active);
+          } else return;
           event.preventDefault();
         }}
       >
@@ -305,14 +338,27 @@ export function WorksWheel({
                     marginTop: -metrics.cardH / 2,
                   }}
                 >
-                  {/* Clean card container without text overlay or gradient */}
+                  {/* Clean card container without broken img if image is pending */}
                   <span className="relative block size-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.6)] bg-neutral-900">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      draggable={false}
-                      className="size-full object-cover select-none"
-                    />
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 65vw, 42vw"
+                        draggable={false}
+                        className="size-full object-cover select-none"
+                      />
+                    ) : (
+                      <span className="flex size-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-neutral-800 via-neutral-900 to-black px-4 text-center">
+                        <span className="font-mono text-xs sm:text-sm font-medium tracking-tight text-neutral-100">
+                          {item.title}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                          Image Pending
+                        </span>
+                      </span>
+                    )}
                   </span>
                 </Tag>
               </React.Fragment>
@@ -332,13 +378,25 @@ export function WorksWheel({
         </div>
       )}
 
-      {/* Left side: single-line short blog/project name in Inter Tight font */}
+      {/* Left side: single-line short project name + View Project action */}
       <div
         ref={titleRef}
-        className="pointer-events-none absolute top-1/2 left-[5%] sm:left-[8%] md:left-[10%] -translate-y-1/2 tracking-tight opacity-0 font-medium text-2xl sm:text-4xl md:text-5xl text-foreground select-none whitespace-nowrap"
+        className="pointer-events-none absolute top-1/2 left-[5%] sm:left-[8%] md:left-[10%] -translate-y-1/2 opacity-0 select-none z-10 flex flex-col items-start gap-2.5"
         style={{ fontFamily: '"Inter Tight", sans-serif', fontOpticalSizing: "auto" }}
       >
-        {items[active]?.title}
+        <div className="tracking-tight font-medium text-2xl sm:text-4xl md:text-5xl text-foreground whitespace-nowrap">
+          {items[active]?.title}
+        </div>
+        {onItemSelect && items[active] && (
+          <button
+            type="button"
+            onClick={() => onItemSelect(items[active], active)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/15 dark:border-white/15 bg-white/80 dark:bg-neutral-900/80 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer backdrop-blur-sm"
+          >
+            <span>{action ?? "View Details"}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        )}
       </div>
 
       {/* Right corner: vertical list of short titles in Inter Tight font */}
@@ -350,7 +408,13 @@ export function WorksWheel({
           <li key={item.title}>
             <button
               type="button"
-              onClick={() => to(i + 1)}
+              onClick={() => {
+                if (active === i && turn.current >= 0.8 && onItemSelect) {
+                  onItemSelect(item, i);
+                } else {
+                  to(i + 1);
+                }
+              }}
               className={cn(
                 "cursor-pointer transition-colors outline-none block text-right ml-auto",
                 i === active

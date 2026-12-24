@@ -1,16 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ProjectItem } from "@/data/projects";
-import {
-  Server,
-  Layers,
-  ExternalLink,
-  Maximize2,
-  CheckCircle2,
-  Cpu,
-} from "lucide-react";
-import { GithubIcon } from "@/components/ui/Icons";
+import { Maximize2 } from "lucide-react";
 
 interface ServerBladeCardProps {
   project: ProjectItem;
@@ -41,7 +32,7 @@ export function ServerBladeCard({ project, slotIndex, onOpenDetails }: ServerBla
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             <span className="font-bold uppercase tracking-wider text-[var(--fg-muted)]">
-              BLADE SLOT 0{slotIndex} // {project.tag}
+              BLADE SLOT 0{slotIndex} {"//"} {project.tag}
             </span>
           </div>
 

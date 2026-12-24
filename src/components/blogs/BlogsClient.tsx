@@ -1,35 +1,11 @@
 "use client";
 
-import * as React from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { WorksWheel, type WorksWheelItem } from "@/components/ui/works-wheel";
-import { BLOG_POSTS, type BlogPost } from "@/data/blogs";
+import { BLOG_POSTS, getBlogBySlug } from "@/data/blogs";
 import { BlogArticleModal } from "@/components/blogs/BlogArticleModal";
 
-export function BlogsClient() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-
-  // Find initial active article if requested via URL
-  const [selectedPost, setSelectedPost] = React.useState<BlogPost | null>(() => {
-    const articleId = searchParams.get("article");
-    if (!articleId) return null;
-    return BLOG_POSTS.find((p) => p.id === articleId) || null;
-  });
-
-  // Sync with searchParams if they change
-  React.useEffect(() => {
-    const articleId = searchParams.get("article");
-    if (articleId) {
-      const match = BLOG_POSTS.find((p) => p.id === articleId);
-      if (match) setSelectedPost(match);
-    } else {
-      setSelectedPost(null);
-    }
-  }, [searchParams]);
-
-  const wheelItems: WorksWheelItem[] = React.useMemo(() => {
-    return BLOG_POSTS.map((post) => ({
+const wheelItems: WorksWheelItem[] = BLOG_POSTS.map((post) => ({
       id: post.id,
       title: post.title,
       image: post.image,
@@ -38,27 +14,23 @@ export function BlogsClient() {
       readTime: post.readTime,
       description: post.subtitle,
       href: `#${post.id}`,
-    }));
-  }, []);
+}));
+
+export function BlogsClient() {
+  const searchParams = useSearchParams();
+  const selectedPost = getBlogBySlug(searchParams.get("article") ?? "") ?? null;
 
   const handleSelectPost = (item: WorksWheelItem) => {
     const matched = BLOG_POSTS.find(
       (p) => p.id === item.id || p.title === item.title
     );
     if (matched) {
-      setSelectedPost(matched);
-      const newUrl = `/blogs?article=${matched.id}`;
-      window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
+      window.history.replaceState(null, "", `/blogs?article=${matched.id}`);
     }
   };
 
   const handleCloseModal = () => {
-    setSelectedPost(null);
-    window.history.replaceState(
-      { ...window.history.state, as: "/blogs", url: "/blogs" },
-      "",
-      "/blogs"
-    );
+    window.history.replaceState(null, "", "/blogs");
   };
 
   return (

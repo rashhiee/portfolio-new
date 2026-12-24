@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { CvDownload } from "@/components/home/CvDownload";
 
 function WhatsappIcon({ className = "size-5" }: { className?: string }) {
   return (
@@ -123,15 +124,18 @@ export function HeroSection({ defaultContactOpen = false }: HeroSectionProps) {
 
       {/* ── Content Layer (Top-Left Aligned with Generous Margins) ──────── */}
       <div className="relative z-10 w-full h-full pointer-events-none flex flex-col justify-start">
-        <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-28 pl-6 sm:pl-12 md:pl-20 lg:pl-28 max-w-2xl space-y-4">
+        <div className="space-y-4 px-6 pt-16 sm:px-12 sm:pt-20 md:px-20 md:pt-24 lg:px-28 lg:pt-28">
           {/* Heading + Clean Outlined Badge with Black Text in Light Mode */}
-          <div className="flex items-center flex-wrap gap-3">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 lg:grid-cols-[auto_auto_minmax(0,1fr)]">
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
               Full Stack Developer
             </h1>
-            <span className="font-sans text-xs font-medium border border-black/80 dark:border-neutral-500 rounded-full px-3 py-0.5 text-black dark:text-neutral-200 select-none">
+            <span className="col-start-1 row-start-2 justify-self-start font-sans text-xs font-medium border border-black/80 dark:border-neutral-500 rounded-full px-3 py-0.5 text-black dark:text-neutral-200 select-none lg:col-start-2 lg:row-start-1">
               Open to work
             </span>
+            <div className="pointer-events-auto col-start-2 row-start-1 justify-self-end lg:col-start-3">
+              <CvDownload />
+            </div>
           </div>
 
           {/* Bio Text */}

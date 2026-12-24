@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 interface TagFilterProps {
   tags: string[];
   activeTag: string;

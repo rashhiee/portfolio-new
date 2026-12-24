@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { BlogPost } from "@/data/blogs";
 import {
@@ -147,10 +148,12 @@ export function BlogArticleModal({ post, onClose }: BlogArticleModalProps) {
 
           {/* Cover Art Banner */}
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900">
-            <img
+            <Image
               src={post.image}
               alt={post.title}
-              className="size-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
             />
           </div>
 

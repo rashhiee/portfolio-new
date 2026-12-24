@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ProjectItem } from "@/data/projects";
 import {
   Cpu,
   Layers,
-  ExternalLink,
   Compass,
   Database,
   Radio,
@@ -14,11 +12,8 @@ import {
   Network,
   Maximize2,
   Lock,
-  ArrowRight,
-  ShieldCheck,
   CheckCircle2,
 } from "lucide-react";
-import { GithubIcon } from "@/components/ui/Icons";
 
 interface BlueprintCardProps {
   project: ProjectItem;
@@ -26,7 +21,6 @@ interface BlueprintCardProps {
 }
 
 export function BlueprintCard({ project, onOpenDetails }: BlueprintCardProps) {
-  const shouldReduceMotion = useReducedMotion();
   const [activeNode, setActiveNode] = useState<string>("api-gw");
 
   const architectureNodes = [

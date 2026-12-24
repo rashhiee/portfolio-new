@@ -37,6 +37,8 @@ export function ThemeTransitionLoader() {
   const isHomePage = pathname === "/";
 
   React.useEffect(() => {
+    let switchTimer: ReturnType<typeof setTimeout> | undefined;
+    let finishTimer: ReturnType<typeof setTimeout> | undefined;
     const onTrigger = (nextTheme: ThemeTarget) => {
       if (isRunningRef.current) return;
 
@@ -47,7 +49,7 @@ export function ThemeTransitionLoader() {
 
       // At 1050ms: The organic shape has continuously expanded to fully cover the screen.
       // Seamlessly flip the underlying DOM classes so there is zero flicker.
-      const switchTimer = setTimeout(() => {
+      switchTimer = setTimeout(() => {
         if (nextTheme === "dark") {
           document.documentElement.classList.remove("light");
           document.documentElement.classList.add("dark");
@@ -61,7 +63,7 @@ export function ThemeTransitionLoader() {
       }, 1050);
 
       // At exactly 1500ms (1.5s): Complete transition and release lock
-      const finishTimer = setTimeout(() => {
+      finishTimer = setTimeout(() => {
         setIsActive(false);
         setIsFadingOut(false);
         isRunningRef.current = false;
@@ -71,6 +73,9 @@ export function ThemeTransitionLoader() {
     transitionListeners.add(onTrigger);
     return () => {
       transitionListeners.delete(onTrigger);
+      clearTimeout(switchTimer);
+      clearTimeout(finishTimer);
+      isRunningRef.current = false;
     };
   }, [setTheme]);
 
@@ -142,7 +147,7 @@ export function ThemeTransitionLoader() {
               >
                 <path
                   d={ORGANIC_PATH}
-                  fill={isTargetDark ? "#090D12" : "#FFFFFF"}
+                  fill={isTargetDark ? "#0A0A0A" : "#F5F3EE"}
                 />
               </svg>
             </motion.div>
